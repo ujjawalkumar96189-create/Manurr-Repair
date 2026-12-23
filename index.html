@@ -1712,6 +1712,8 @@
       label.title = loggedIn ? customerSession.email : '';
       document.getElementById('adminAccessBtn').classList.toggle('hidden', !isAdmin);
       document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
+      // On small phones the Admin panel already has Logout; keep header compact.
+      document.getElementById('logoutBtn').classList.toggle('max-sm:hidden', isAdmin);
       updateCheckoutLoginTip();
       renderSavedAddressSelectors();
     }
