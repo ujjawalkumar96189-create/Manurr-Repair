@@ -444,16 +444,6 @@
             <p class="text-sm text-slate-500 mt-1">No advance payment required. Your request opens in WhatsApp — pickup is confirmed when our team replies. Pay only after successful repair.</p>
 
             <form id="repairBookingForm" class="mt-6 space-y-4">
-              <div id="bookRepairSummary" aria-live="polite" class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3">
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Your repair</p>
-                <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-                  <div><dt class="text-xs text-slate-500">Device</dt><dd id="bookSummaryDevice" class="font-semibold text-slate-900">Smartphone</dd></div>
-                  <div><dt class="text-xs text-slate-500">Brand</dt><dd id="bookSummaryBrand" class="font-semibold text-slate-900">Apple</dd></div>
-                  <div><dt class="text-xs text-slate-500">Model</dt><dd id="bookSummaryModel" class="font-semibold text-slate-900">Select model</dd></div>
-                  <div><dt class="text-xs text-slate-500">Issue</dt><dd id="bookSummaryIssue" class="font-semibold text-slate-900">Screen Replacement</dd></div>
-                  <div class="col-span-2"><dt class="text-xs text-slate-500">Estimated cost</dt><dd id="bookSummaryEstimate" class="font-extrabold text-emerald-700">₹4,336 – ₹10,835</dd></div>
-                </dl>
-              </div>
               <div id="bookSavedAddressWrap" class="hidden">
                 <label for="bookSavedAddressSelect" class="block text-xs font-semibold text-slate-700 mb-1">Saved address</label>
                 <select id="bookSavedAddressSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
@@ -491,6 +481,17 @@
                 Send Quote via WhatsApp (8051575103)
               </button>
             </form>
+
+            <div id="bookRepairSummary" aria-live="polite" class="mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Your repair</p>
+                <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+                  <div><dt class="text-xs text-slate-500">Device</dt><dd id="bookSummaryDevice" class="font-semibold text-slate-900">Smartphone</dd></div>
+                  <div><dt class="text-xs text-slate-500">Brand</dt><dd id="bookSummaryBrand" class="font-semibold text-slate-900">Apple</dd></div>
+                  <div><dt class="text-xs text-slate-500">Model</dt><dd id="bookSummaryModel" class="font-semibold text-slate-900">Select model</dd></div>
+                  <div><dt class="text-xs text-slate-500">Issue</dt><dd id="bookSummaryIssue" class="font-semibold text-slate-900">Screen Replacement</dd></div>
+                  <div class="col-span-2"><dt class="text-xs text-slate-500">Estimated cost</dt><dd id="bookSummaryEstimate" class="font-extrabold text-emerald-700">₹4,336 – ₹10,835</dd></div>
+                </dl>
+              </div>
 
             <!-- Booking Confirmation Message -->
             <div id="bookingConfirmation" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
