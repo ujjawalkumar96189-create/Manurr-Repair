@@ -482,7 +482,7 @@
               </button>
             </form>
 
-            <div id="bookRepairSummary" aria-live="polite" class="mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3">
+            <div id="bookRepairSummary" aria-live="polite" class="hidden mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3">
                 <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Your repair</p>
                 <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                   <div><dt class="text-xs text-slate-500">Device</dt><dd id="bookSummaryDevice" class="font-semibold text-slate-900">Smartphone</dd></div>
@@ -1454,6 +1454,15 @@
       document.getElementById('bookSummaryIssue').textContent = selectedIssue;
       document.getElementById('bookSummaryEstimate').textContent = document.getElementById('estPriceOutput').textContent;
     }
+
+    // "Your repair" summary stays hidden until a Book a Repair / Repair entry is tapped.
+    function revealBookingSummary() {
+      document.getElementById('bookRepairSummary').classList.remove('hidden');
+      updateBookingSummary();
+    }
+    document.querySelectorAll('a[href="#repair"]').forEach(function (link) {
+      link.addEventListener('click', revealBookingSummary);
+    });
 
     const BRANDS_BY_DEVICE = {
       'Smartphone': ['Apple', 'Samsung', 'OnePlus', 'Xiaomi', 'Google'],
