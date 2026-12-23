@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
-  <meta name="description" content="Shop certified refurbished smartphones, laptops, tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD." />
+  <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking confirmed on WhatsApp with no advance payment." />
+  <link rel="canonical" href="https://expert.manurrindia.com/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://mannurr-store.manurressentials.workers.dev/assets/manurr-app-icon-192.png" />
+  <link rel="apple-touch-icon" href="https://mannurr-store.manurressentials.workers.dev/assets/manurr-app-icon-192.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MANURR EXPERT" />
+  <meta property="og:title" content="MANURR EXPERT | Renewed Devices & Expert Gadget Repairs" />
+  <meta property="og:description" content="Quality-checked renewed devices and doorstep gadget repairs by MANURR INDIA PVT. LTD. Pay via PayU or Cash on Delivery; repairs confirmed on WhatsApp." />
+  <meta property="og:url" content="https://expert.manurrindia.com/" />
+  <meta property="og:image" content="https://mannurr-store.manurressentials.workers.dev/assets/manurr-app-icon-192.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -60,6 +70,8 @@
     .drawer-backdrop {
       transition: opacity 0.25s ease;
     }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .fade-in { animation: fadeIn 0.2s ease; }
     .drawer-panel {
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -72,7 +84,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
       <div class="flex items-center gap-2">
         <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span><strong>Free Doorstep Pickup & Inspection</strong> • Up to 12-Month Warranty on Renewed Devices</span>
+        <span><strong>Doorstep Pickup & Inspection</strong> in serviceable areas • Warranty up to 12 months on renewed devices</span>
       </div>
       <div class="flex items-center gap-4 text-slate-300">
         <a href="tel:+918051575103" class="hover:text-emerald-400 transition-colors font-medium">Call / WhatsApp: 8051575103</a>
@@ -152,6 +164,10 @@
     </div>
   </header>
 
+  <div id="payuReturnBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="payuReturnInner" class="rounded-2xl border p-4 text-sm font-semibold"></div>
+  </div>
+
   <main>
     <!-- Hero Section -->
     <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200">
@@ -163,7 +179,7 @@
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Trusted by 12,000+ Customers Across India
+              Renewed Devices & Doorstep Repair by MANURR INDIA PVT. LTD.
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
@@ -172,7 +188,7 @@
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Save up to 50% on 42-point quality-checked smartphones, laptops, and tablets—or get your favorite gadget repaired right at your doorstep with genuine-grade parts and up to 12-month warranty.
+              Save up to 57% on multi-point quality-checked smartphones, laptops, and tablets—or get your gadget repaired at your doorstep in serviceable areas, with quality parts confirmed before repair and warranty up to 12 months on renewed devices.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
@@ -196,7 +212,7 @@
             <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-7 space-y-5 relative">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Instant Highlight</span>
-                <span class="text-xs font-medium text-slate-500">repair.manurrindia.com</span>
+                <span class="text-xs font-medium text-slate-500">expert.manurrindia.com</span>
               </div>
 
               <div class="grid grid-cols-2 gap-3.5">
@@ -207,8 +223,8 @@
                       <line x1="12" y1="18" x2="12.01" y2="18" />
                     </svg>
                   </div>
-                  <p class="text-2xl font-extrabold text-slate-900">42+</p>
-                  <p class="text-xs text-slate-500 mt-0.5">Quality Checks Passed</p>
+                  <p class="text-2xl font-extrabold text-slate-900">Multi-Point</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Quality Checks</p>
                 </div>
 
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-col justify-between">
@@ -217,15 +233,15 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                   </div>
-                  <p class="text-2xl font-extrabold text-slate-900">12 Mo</p>
-                  <p class="text-xs text-slate-500 mt-0.5">Comprehensive Warranty</p>
+                  <p class="text-2xl font-extrabold text-slate-900">Up to 12 Mo</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Warranty, as listed per device</p>
                 </div>
               </div>
 
               <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between gap-4">
                 <div>
                   <p class="text-xs text-emerald-400 font-semibold uppercase tracking-wide">Need urgent repair?</p>
-                  <p class="text-sm font-bold mt-0.5">Same-day screen & battery replacement</p>
+                  <p class="text-sm font-bold mt-0.5">Same-day repair for select issues, subject to parts & slot</p>
                 </div>
                 <a href="https://wa.me/918051575103?text=Hi%20MANURR%20EXPERT%2C%20I%20need%20help%20with%20a%20device%20repair." target="_blank" rel="noopener" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors">
                   WhatsApp Us
@@ -245,7 +261,7 @@
             </div>
             <div>
               <p class="text-xs sm:text-sm font-bold text-slate-900">Multi-Point Check</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">42-step certified testing</p>
+              <p class="text-[11px] sm:text-xs text-slate-500">Quality checks before dispatch</p>
             </div>
           </div>
 
@@ -256,8 +272,8 @@
               </svg>
             </div>
             <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">12-Month Warranty</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">Hassle-free replacement</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">Warranty Up to 12 Months</p>
+              <p class="text-[11px] sm:text-xs text-slate-500">As listed on each device</p>
             </div>
           </div>
 
@@ -268,8 +284,8 @@
               </svg>
             </div>
             <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Free Pickup</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">Insured doorstep service</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">Doorstep Pickup</p>
+              <p class="text-[11px] sm:text-xs text-slate-500">In serviceable areas, confirmed on WhatsApp</p>
             </div>
           </div>
 
@@ -281,8 +297,8 @@
               </svg>
             </div>
             <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Secure Payments</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">Cashfree, UPI, Cards, COD</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">Secure Payments by PayU</p>
+              <p class="text-[11px] sm:text-xs text-slate-500">UPI, Cards, Net Banking, Wallets, COD</p>
             </div>
           </div>
         </div>
@@ -293,9 +309,10 @@
     <section id="store" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Certified Refurbished Store</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Renewed Devices Store</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Shop Renewed Devices</h2>
-          <p class="text-slate-600 mt-1.5 text-sm sm:text-base">Every device is professionally restored, sanitized, and backed by MaNURR warranty.</p>
+          <p class="text-slate-600 mt-1.5 text-sm sm:text-base">Every device is quality-checked, sanitized, and backed by MANURR warranty as listed on the device.</p>
+          <p class="text-xs text-slate-500 mt-1">Each renewed device is a single unit. Availability is confirmed before dispatch — if a paid device is unavailable, you get a full refund. Pay online via PayU or choose Cash on Delivery.</p>
         </div>
 
         <!-- Condition Filter -->
@@ -336,7 +353,7 @@
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Doorstep & In-Lab Repair</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Instant Repair Price Estimator</h2>
-          <p class="text-slate-300 mt-2 text-sm sm:text-base">Get a transparent estimated quote in seconds and book a free pickup anywhere near you.</p>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">Get an estimated quote in seconds and request doorstep pickup in serviceable areas — confirmed on WhatsApp.</p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
@@ -344,7 +361,7 @@
           <div class="lg:col-span-7 bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">1. Device Type</label>
+                <label for="estDeviceType" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">1. Device Type</label>
                 <select id="estDeviceType" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                   <option value="Smartphone">Smartphone</option>
                   <option value="Laptop">Laptop</option>
@@ -353,7 +370,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">2. Brand</label>
+                <label for="estBrand" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">2. Brand</label>
                 <select id="estBrand" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                   <option value="Apple">Apple</option>
                   <option value="Samsung">Samsung</option>
@@ -368,8 +385,8 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">3. Model Name</label>
-              <input id="estModel" type="text" value="iPhone 14 Pro" placeholder="e.g., iPhone 14, Galaxy S23, MacBook Air M2..." class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <label for="estModel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">3. Model Name</label>
+              <input id="estModel" type="text" placeholder="e.g., iPhone 14, Galaxy S23, MacBook Air M2..." class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
 
             <div>
@@ -389,8 +406,9 @@
             <div class="rounded-2xl bg-slate-950/70 border border-slate-700 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Estimated Repair Cost</p>
-                <p id="estPriceOutput" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">₹8,490 – ₹11,990</p>
+                <p id="estPriceOutput" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">₹4,336 – ₹10,835</p>
                 <p id="estMetaOutput" class="text-xs text-slate-400 mt-1">Turnaround: Same Day (2–4 hrs) • 6-Month Repair Warranty</p>
+                <p class="text-[11px] text-slate-500 mt-1">Estimate only — final price is confirmed after inspection, before repair begins.</p>
               </div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold self-start sm:self-center">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
@@ -402,24 +420,24 @@
           <!-- Booking Form -->
           <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
             <h3 class="text-xl font-extrabold text-slate-900">Book Repair / Request Pickup</h3>
-            <p class="text-sm text-slate-500 mt-1">No advance payment required. Pay only after successful repair.</p>
+            <p class="text-sm text-slate-500 mt-1">No advance payment required. Your request opens in WhatsApp — pickup is confirmed when our team replies. Pay only after successful repair.</p>
 
             <form id="repairBookingForm" class="mt-6 space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-                <input id="bookName" type="text" required placeholder="Rahul Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <label for="bookName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                <input id="bookName" name="name" autocomplete="name" type="text" required placeholder="Rahul Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number (WhatsApp preferred)</label>
-                <input id="bookPhone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <label for="bookPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number (WhatsApp preferred)</label>
+                <input id="bookPhone" name="phone" autocomplete="tel" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number" placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">City / Pincode</label>
-                  <input id="bookCity" type="text" required placeholder="Mumbai / 400001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <label for="bookCity" class="block text-xs font-semibold text-slate-700 mb-1">City / Pincode</label>
+                  <input id="bookCity" name="city" type="text" required placeholder="Mumbai / 400001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Slot</label>
+                  <label for="bookSlot" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Slot</label>
                   <select id="bookSlot" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <option>Today (2 PM – 6 PM)</option>
                     <option>Tomorrow Morning (10 AM – 1 PM)</option>
@@ -430,7 +448,7 @@
               </div>
 
               <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all">
-                Confirm Pickup Request
+                Send Pickup Request on WhatsApp
               </button>
 
               <button id="whatsappEstimateBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
@@ -443,7 +461,7 @@
             <div id="bookingConfirmation" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
               <div class="flex items-center gap-2 font-bold text-sm">
                 <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Pickup Request Received!
+                Request Ready on WhatsApp
               </div>
               <p id="bookingConfirmText" class="text-xs leading-relaxed text-emerald-800"></p>
             </div>
@@ -452,7 +470,7 @@
       </div>
     </section>
 
-    <!-- How It Works & Testimonials -->
+    <!-- How It Works -->
     <section id="how-it-works" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Simple & Transparent</span>
@@ -463,38 +481,69 @@
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">01</span>
           <h3 class="text-lg font-bold text-slate-900">Choose Device or Issue</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Browse certified refurbished devices or select your gadget issue using our instant repair price estimator.</p>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Browse quality-checked renewed devices or select your gadget issue using our instant repair price estimator.</p>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">02</span>
           <h3 class="text-lg font-bold text-slate-900">Doorstep Pickup / Delivery</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Our verified technician picks up your device for free or delivers your renewed gadget safely to your door.</p>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Doorstep pickup and delivery in serviceable areas, confirmed on WhatsApp before dispatch or pickup.</p>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">03</span>
           <h3 class="text-lg font-bold text-slate-900">Enjoy With Warranty</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Pay securely via Cashfree, UPI, Cards, or COD and stay covered with up to 12 months of MaNURR warranty.</p>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Pay online via PayU or Cash on Delivery for devices, pay after repair for services, and stay covered by warranty up to 12 months as listed on your device.</p>
         </div>
       </div>
 
-      <!-- Testimonials -->
+      <!-- Why MANURR EXPERT -->
       <div class="grid md:grid-cols-3 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-sm text-slate-700 leading-relaxed">"Bought a Superb-grade iPhone 15 Pro from MANURR EXPERT. Looks brand new with 96% battery health and saved over ₹32,000!"</p>
-          <p class="text-xs font-bold text-slate-900 mt-4">— Arjun Mehta, Mumbai</p>
+          <p class="text-sm font-extrabold text-slate-900 mb-2">Quality Checks Before Dispatch</p>
+          <p class="text-sm text-slate-700 leading-relaxed">Renewed devices are quality-checked and sanitized before dispatch, with condition, battery health and warranty shown on each listing.</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-sm text-slate-700 leading-relaxed">"My OnePlus screen cracked before a trip. They picked it up at 11 AM and returned it looking spotless the same evening."</p>
-          <p class="text-xs font-bold text-slate-900 mt-4">— Priya Nair, Bengaluru</p>
+          <p class="text-sm font-extrabold text-slate-900 mb-2">Warranty in Writing</p>
+          <p class="text-sm text-slate-700 leading-relaxed">Warranty period is listed on every device (6 or 12 months), and repairs carry a 6-month warranty on the repaired part.</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-sm text-slate-700 leading-relaxed">"Transparent pricing, genuine parts, and super responsive support on WhatsApp. Highly recommend for MacBook & phone repairs."</p>
-          <p class="text-xs font-bold text-slate-900 mt-4">— Rohit Verma, Delhi NCR</p>
+          <p class="text-sm font-extrabold text-slate-900 mb-2">Secure Payments by PayU</p>
+          <p class="text-sm text-slate-700 leading-relaxed">🔒 Secure payments by PayU — PCI DSS compliant. Pay by UPI, cards, net banking or wallets, or choose Cash on Delivery. Repair pickup needs no advance payment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies -->
+    <section id="policies" class="py-14 sm:py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Policies</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-8">Terms, Warranty & Support</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm text-slate-600 leading-relaxed">
+          <div id="terms" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Terms & Conditions</h3>
+            <p>MANURR EXPERT is operated by MANURR INDIA PVT. LTD. Renewed devices are single units; availability is confirmed before dispatch, and if a paid device is unavailable you receive a full refund. Online payments are processed by PayU; Cash on Delivery orders are confirmed on WhatsApp. Repair estimates are indicative — the final price is confirmed after inspection, before repair begins, with no advance payment for repair booking.</p>
+          </div>
+          <div id="privacy" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Privacy Policy</h3>
+            <p>Details you enter (name, phone, email, address, device details) are used only to process your order or repair booking — shared with PayU for online payment, or sent to us through WhatsApp for Cash on Delivery orders and repair bookings. We do not sell your personal details. For any privacy question, email help@manurrindia.com.</p>
+          </div>
+          <div id="refunds" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Refunds & Replacement</h3>
+            <p>If a renewed device is defective or different from what was confirmed, report it within 7 days of delivery for replacement, subject to inspection. Wrong or damaged delivery must be reported within 24 hours of delivery with photos. If a device you paid for online is unavailable, the full amount is refunded. Approved refunds are processed to the original payment method or bank account shared by you.</p>
+          </div>
+          <div id="shipping" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Shipping & Pickup</h3>
+            <p>Confirmed orders are dispatched within 2–3 business days. Delivery charges, if any, are confirmed on WhatsApp before dispatch. Doorstep repair pickup is available in serviceable areas and is confirmed on WhatsApp; please back up your data before handing over a device for repair.</p>
+          </div>
+          <div id="warranty" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Warranty</h3>
+            <p>Renewed devices carry the warranty period shown on the listing (6 or 12 months) covering functional defects. Repairs carry a 6-month warranty on the repaired part. Physical damage, liquid damage after delivery/repair, and unauthorised repairs are not covered.</p>
+          </div>
+          <div id="contact-details" class="rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-extrabold text-slate-900 mb-2">Contact Us</h3>
+            <p>MANURR INDIA PVT. LTD.<br />Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br />Email: <a href="mailto:help@manurrindia.com" class="text-emerald-700 font-semibold hover:underline">help@manurrindia.com</a><br />Phone / WhatsApp: <a href="tel:+918051575103" class="text-emerald-700 font-semibold hover:underline">+91 8051575103</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -514,7 +563,7 @@
             <span class="font-extrabold text-lg text-white">MANURR <span class="text-emerald-400">EXPERT</span></span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
-            A trusted brand of <strong>MANURR INDIA PVT. LTD.</strong> delivering certified refurbished devices and expert doorstep gadget repairs across India.
+            A brand of <strong>MANURR INDIA PVT. LTD.</strong> — quality-checked renewed devices and expert doorstep gadget repairs.<br /><span class="block mt-2">Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201</span>
           </p>
         </div>
 
@@ -524,6 +573,10 @@
             <li><a href="#store" class="hover:text-emerald-400 transition-colors">Shop Renewed Devices</a></li>
             <li><a href="#repair" class="hover:text-emerald-400 transition-colors">Repair Price Estimator</a></li>
             <li><a href="#how-it-works" class="hover:text-emerald-400 transition-colors">How It Works</a></li>
+            <li><a href="#policies" class="hover:text-emerald-400 transition-colors">Policies & Warranty</a></li>
+            <li><a href="#terms" class="hover:text-emerald-400 transition-colors">Terms & Conditions</a></li>
+            <li><a href="#privacy" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+            <li><a href="#refunds" class="hover:text-emerald-400 transition-colors">Refunds & Replacement</a></li>
           </ul>
         </div>
 
@@ -532,31 +585,33 @@
           <ul class="space-y-2 text-xs text-slate-400">
             <li>Email: <a href="mailto:help@manurrindia.com" class="text-emerald-400 hover:underline">help@manurrindia.com</a></li>
             <li>Phone / WhatsApp: <a href="tel:+918051575103" class="text-emerald-400 hover:underline">8051575103</a></li>
-            <li>Website: <span class="text-slate-300">repair.manurrindia.com</span></li>
+            <li>Website: <a href="https://expert.manurrindia.com" class="text-emerald-400 hover:underline">expert.manurrindia.com</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="text-sm font-bold text-white mb-3">Payments Accepted</h4>
+          <h4 class="text-sm font-bold text-white mb-3">Payment</h4>
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300">
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Cashfree</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">UPI / GPay</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Credit / Debit Card</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">UPI</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Cards</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Net Banking</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Wallets</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700">Cash on Delivery</span>
+            <span class="w-full text-[11px] text-slate-400">🔒 Secure payments by PayU — PCI DSS compliant</span>
           </div>
         </div>
       </div>
 
       <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p>© 2026 MANURR INDIA PVT. LTD. All rights reserved.</p>
-        <p>MANURR EXPERT • Quality Renewed Tech & Repairs</p>
+        <p>MANURR EXPERT • expert.manurrindia.com</p>
       </div>
     </div>
   </footer>
 
   <!-- Device Specification Modal -->
-  <div id="specModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease]">
+  <div id="specModal" role="dialog" aria-modal="true" aria-label="Device specifications" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
       <div id="specModalHeader" class="p-6 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
         <div>
           <span id="specModalCondition" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 mb-2">Superb</span>
@@ -602,7 +657,7 @@
 
   <!-- Slide-out Shopping Cart Drawer -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50">
-    <div id="cartBackdrop" class="drawer-backdrop absolute inset-0 bg-slate-950/50 backdrop-blur-xs"></div>
+    <div id="cartBackdrop" class="drawer-backdrop absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between">
         <div>
@@ -620,10 +675,10 @@
 
       <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-slate-600">Subtotal (incl. GST)</span>
+          <span class="text-slate-600">Subtotal</span>
           <span id="cartSubtotal" class="font-extrabold text-lg text-slate-900">₹0</span>
         </div>
-        <p class="text-[11px] text-slate-500">Free insured delivery across India. 7-day replacement guarantee.</p>
+        <p class="text-[11px] text-slate-500">Availability & delivery charges confirmed before dispatch; full refund if a paid device is unavailable. 7-day replacement for defective/wrong device — see Policies.</p>
         <button id="openCheckoutBtn" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
           Proceed to Checkout
         </button>
@@ -632,10 +687,10 @@
   </div>
 
   <!-- Checkout Modal -->
-  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-label="Order via WhatsApp" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">Secure Checkout</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">Checkout</h3>
         <button id="closeCheckoutBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
@@ -649,49 +704,66 @@
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-            <input type="text" required placeholder="Your Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            <label for="checkoutName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+            <input id="checkoutName" name="name" autocomplete="name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
-            <input type="tel" required placeholder="10-digit number" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            <label for="checkoutPhone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (WhatsApp)</label>
+            <input id="checkoutPhone" name="phone" autocomplete="tel" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number" placeholder="10-digit number" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="checkoutEmail" class="block text-xs font-semibold text-slate-700 mb-1">Email (for PayU payment)</label>
+            <input id="checkoutEmail" name="email" autocomplete="email" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="checkoutState" class="block text-xs font-semibold text-slate-700 mb-1">State</label>
+            <input id="checkoutState" name="state" autocomplete="address-level1" type="text" placeholder="State" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address</label>
-          <textarea rows="2" required placeholder="House/Flat No., Street, Landmark, City, Pincode" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+          <label for="checkoutAddress" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address</label>
+          <textarea id="checkoutAddress" name="address" autocomplete="street-address" rows="2" required placeholder="House/Flat No., Street, Landmark" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="checkoutCity" class="block text-xs font-semibold text-slate-700 mb-1">City</label>
+            <input id="checkoutCity" name="city" autocomplete="address-level2" type="text" required placeholder="City" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="checkoutPin" class="block text-xs font-semibold text-slate-700 mb-1">PIN Code</label>
+            <input id="checkoutPin" name="pin" autocomplete="postal-code" type="text" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" title="Enter a 6-digit PIN code" placeholder="6-digit PIN" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-2">Payment Method</label>
           <div class="space-y-2 text-sm">
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
-              <input type="radio" name="payMethod" value="Cashfree Online Payment / UPI" checked class="text-emerald-600 focus:ring-emerald-500" />
+              <input type="radio" name="payMethod" value="PayU Online" checked class="text-emerald-600 focus:ring-emerald-500" />
               <div>
-                <p class="font-bold text-slate-900">Cashfree Online / UPI</p>
-                <p class="text-[11px] text-slate-500">GPay, PhonePe, Paytm, NetBanking</p>
-              </div>
-            </label>
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
-              <input type="radio" name="payMethod" value="Credit / Debit Card" class="text-emerald-600 focus:ring-emerald-500" />
-              <div>
-                <p class="font-bold text-slate-900">Credit / Debit Card</p>
-                <p class="text-[11px] text-slate-500">Visa, MasterCard, RuPay</p>
+                <p class="font-bold text-slate-900">Pay Online via PayU</p>
+                <p class="text-[11px] text-slate-500">UPI, Cards, Net Banking, Wallets • 🔒 Secure payments by PayU — PCI DSS compliant</p>
               </div>
             </label>
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
               <input type="radio" name="payMethod" value="Cash on Delivery (COD)" class="text-emerald-600 focus:ring-emerald-500" />
               <div>
                 <p class="font-bold text-slate-900">Cash on Delivery</p>
-                <p class="text-[11px] text-slate-500">Pay upon doorstep delivery</p>
+                <p class="text-[11px] text-slate-500">Order confirmed on WhatsApp, pay when your device is delivered</p>
               </div>
             </label>
           </div>
+          <p class="text-[11px] text-slate-500 mt-2">Availability is confirmed before dispatch — if a paid device is unavailable, you get a full refund.</p>
+          <p id="checkoutError" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all">
-          Place Order Securely
+        <button id="checkoutSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+          Pay with PayU
         </button>
       </form>
 
@@ -699,9 +771,9 @@
         <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
         </div>
-        <h4 class="text-xl font-extrabold text-slate-900">Order Confirmed!</h4>
-        <p class="text-sm text-slate-600">Thank you for shopping with <strong>MANURR EXPERT</strong>. Your order ID is <span id="confirmedOrderId" class="font-mono font-bold text-emerald-700">MNR-0000</span>.</p>
-        <p class="text-xs text-slate-500">Our team will contact you shortly with tracking details. Support: help@manurrindia.com • 8051575103</p>
+        <h4 class="text-xl font-extrabold text-slate-900">Order Request Ready on WhatsApp</h4>
+        <p class="text-sm text-slate-600">WhatsApp should have opened with your order details. Please press <strong>Send</strong> there — your order request ID is <span id="confirmedOrderId" class="font-mono font-bold text-emerald-700">MNR-0000</span>.</p>
+        <p class="text-xs text-slate-500">Your order is confirmed only after our team replies on WhatsApp confirming availability & final price. Support: help@manurrindia.com • 8051575103</p>
         <button id="doneOrderBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Continue Shopping</button>
       </div>
     </div>
@@ -713,7 +785,7 @@
   </div>
 
   <script>
-    // ---------- Mock Refurbished Product Catalog ----------
+    // ---------- Renewed Device Catalog ----------
     const PRODUCTS = [
       {
         id: 'm1',
@@ -725,8 +797,8 @@
         mrp: 134900,
         specs: '256GB • Natural Titanium • 5G',
         battery: '94% Battery Health',
-        warranty: '12 Months MaNURR Warranty',
-        box: 'Device, USB-C Cable, GST Bill',
+        warranty: '12 Months MANURR Warranty',
+        box: 'Device, USB-C Cable, Bill',
         gradient: 'from-slate-800 to-slate-600',
         type: 'phone'
       },
@@ -740,8 +812,8 @@
         mrp: 129999,
         specs: '12GB / 256GB • Titanium Gray',
         battery: '96% Battery Health',
-        warranty: '12 Months MaNURR Warranty',
-        box: 'Device, S-Pen, Cable, GST Bill',
+        warranty: '12 Months MANURR Warranty',
+        box: 'Device, S-Pen, Cable, Bill',
         gradient: 'from-emerald-900 to-teal-700',
         type: 'phone'
       },
@@ -755,7 +827,7 @@
         mrp: 114900,
         specs: '8GB / 256GB SSD • 13.6" Liquid Retina',
         battery: '92% (Cycle Count < 60)',
-        warranty: '12 Months MaNURR Warranty',
+        warranty: '12 Months MANURR Warranty',
         box: 'MacBook, MagSafe Charger, Bill',
         gradient: 'from-indigo-900 to-slate-800',
         type: 'laptop'
@@ -770,7 +842,7 @@
         mrp: 64999,
         specs: '12GB / 256GB • Flowy Emerald',
         battery: '90% Battery Health',
-        warranty: '6 Months MaNURR Warranty',
+        warranty: '6 Months MANURR Warranty',
         box: 'Device, Fast Charger, Bill',
         gradient: 'from-emerald-700 to-emerald-500',
         type: 'phone'
@@ -785,7 +857,7 @@
         mrp: 59900,
         specs: '64GB Wi-Fi • Space Gray • 10.9"',
         battery: '95% Battery Health',
-        warranty: '12 Months MaNURR Warranty',
+        warranty: '12 Months MANURR Warranty',
         box: 'iPad, USB-C Adapter, Bill',
         gradient: 'from-blue-900 to-slate-700',
         type: 'tablet'
@@ -800,7 +872,7 @@
         mrp: 41900,
         specs: '45mm GPS • Midnight Aluminum',
         battery: '94% Battery Health',
-        warranty: '6 Months MaNURR Warranty',
+        warranty: '6 Months MANURR Warranty',
         box: 'Watch, Sport Band, Magnetic Cable',
         gradient: 'from-slate-900 to-emerald-900',
         type: 'watch'
@@ -815,7 +887,7 @@
         mrp: 59900,
         specs: '128GB • Starlight • Dual SIM',
         battery: '88% Battery Health',
-        warranty: '6 Months MaNURR Warranty',
+        warranty: '6 Months MANURR Warranty',
         box: 'Device, Lightning Cable, Bill',
         gradient: 'from-zinc-700 to-slate-500',
         type: 'phone'
@@ -830,7 +902,7 @@
         mrp: 68000,
         specs: 'i5 11th Gen • 16GB / 512GB SSD',
         battery: 'Good (4–5 hrs backup)',
-        warranty: '6 Months MaNURR Warranty',
+        warranty: '6 Months MANURR Warranty',
         box: 'Laptop, 65W Charger, Bill',
         gradient: 'from-sky-900 to-slate-700',
         type: 'laptop'
@@ -852,12 +924,32 @@
     }
 
     const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+    const PAYU_IDS = { m1: 'expert-iphone-15-pro', m2: 'expert-galaxy-s24-ultra', m3: 'expert-macbook-air-m2',
+      m4: 'expert-oneplus-12', m5: 'expert-ipad-air-m1', m6: 'expert-apple-watch-series-9',
+      m7: 'expert-iphone-13', m8: 'expert-dell-latitude-5420' };
+    const PAYU_API = 'https://mannurr-payu.manurressentials.workers.dev';
 
     // ---------- State ----------
     let selectedCategory = 'All';
     let selectedCondition = 'All';
     let searchQuery = '';
-    let cart = JSON.parse(localStorage.getItem('manurr_cart') || '[]');
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('manurr_cart') || '[]');
+        if (!Array.isArray(saved)) return [];
+        const seen = new Set();
+        return saved.filter(item => {
+          const p = PRODUCTS.find(x => x.id === (item && item.id));
+          if (!p || seen.has(p.id)) return false;
+          seen.add(p.id);
+          return true;
+        }).map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          return { id: p.id, name: p.name, price: p.price, condition: p.condition, qty: 1 };
+        });
+      } catch (e) { return []; }
+    }
+    let cart = loadCart();
     let selectedIssue = 'Screen Replacement';
 
     // ---------- Toast ----------
@@ -907,12 +999,12 @@
               <h3 class="text-base font-extrabold text-slate-900 mt-0.5">${p.name}</h3>
               <p class="text-xs text-slate-500 mt-1">${p.specs}</p>
 
-              <div class="mt-4 flex items-baseline gap-2">
+              <div class="mt-4 mb-5 flex items-baseline gap-2">
                 <span class="text-xl font-extrabold text-slate-900">${formatINR(p.price)}</span>
                 <span class="text-xs text-slate-400 line-through">${formatINR(p.mrp)}</span>
               </div>
 
-              <div class="mt-5 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 mt-auto">
+              <div class="mt-auto pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
                 <button type="button" onclick="openSpecModal('${p.id}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">View Specs</button>
                 <button type="button" onclick="addToCart('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm">Add to Cart</button>
               </div>
@@ -950,7 +1042,14 @@
       if (el) {
         el.addEventListener('input', (e) => {
           searchQuery = e.target.value;
+          ['navSearchInput', 'mobileSearchInput'].forEach(otherId => {
+            const other = document.getElementById(otherId);
+            if (other && other !== e.target) other.value = searchQuery;
+          });
           renderProducts();
+          if (searchQuery.length === 1) {
+            document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
+          }
         });
       }
     });
@@ -961,7 +1060,18 @@
       searchQuery = '';
       document.getElementById('navSearchInput').value = '';
       document.getElementById('mobileSearchInput').value = '';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.category === 'All'
+          ? 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all'
+          : 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 transition-all';
+      });
+      document.querySelectorAll('.cond-btn').forEach(b => {
+        b.className = b.dataset.condition === 'All'
+          ? 'cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors'
+          : 'cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors';
+      });
       renderProducts();
+      document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
     });
 
     // Mobile menu toggle
@@ -999,6 +1109,9 @@
     document.getElementById('closeSpecModal').addEventListener('click', () => {
       document.getElementById('specModal').classList.add('hidden');
     });
+    document.getElementById('specModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+    });
 
     // ---------- Shopping Cart ----------
     function saveCart() {
@@ -1011,10 +1124,10 @@
       if (!p) return;
       const existing = cart.find(item => item.id === id);
       if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: p.id, name: p.name, price: p.price, condition: p.condition, qty: 1 });
+        showToast(`${p.name} is already in your cart — each renewed device is a single unit`);
+        return;
       }
+      cart.push({ id: p.id, name: p.name, price: p.price, condition: p.condition, qty: 1 });
       saveCart();
       showToast(`${p.name} added to cart`);
     };
@@ -1022,10 +1135,11 @@
     window.updateQty = function(id, delta) {
       const item = cart.find(x => x.id === id);
       if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(x => x.id !== id);
+      if (delta > 0) {
+        showToast('Each renewed device is a single unit');
+        return;
       }
+      cart = cart.filter(x => x.id !== id);
       saveCart();
     };
 
@@ -1051,10 +1165,9 @@
             <p class="text-sm font-bold text-slate-900">${item.name}</p>
             <p class="text-[11px] text-slate-500">${item.condition} • ${formatINR(item.price)}</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">-</button>
-            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-            <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">+</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] font-semibold text-slate-500">1 unit</span>
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Remove</button>
           </div>
         </div>
       `).join('');
@@ -1071,6 +1184,7 @@
     const orderConfirmedView = document.getElementById('orderConfirmedView');
 
     document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+      if (!cart.length) { showToast('Your cart is empty'); return; }
       cartDrawer.classList.add('hidden');
       checkoutForm.classList.remove('hidden');
       orderConfirmedView.classList.add('hidden');
@@ -1078,15 +1192,99 @@
     });
 
     document.getElementById('closeCheckoutBtn').addEventListener('click', () => checkoutModal.classList.add('hidden'));
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) checkoutModal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      checkoutModal.classList.add('hidden');
+      document.getElementById('specModal').classList.add('hidden');
+      cartDrawer.classList.add('hidden');
+    });
 
-    checkoutForm.addEventListener('submit', (e) => {
+    function updateCheckoutButton() {
+      const method = (checkoutForm.querySelector('input[name="payMethod"]:checked') || {}).value || '';
+      document.getElementById('checkoutSubmitBtn').textContent =
+        method === 'PayU Online' ? 'Pay with PayU' : 'Send Order on WhatsApp';
+    }
+    checkoutForm.querySelectorAll('input[name="payMethod"]').forEach(r =>
+      r.addEventListener('change', updateCheckoutButton));
+
+    checkoutForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const errorBox = document.getElementById('checkoutError');
+      errorBox.classList.add('hidden');
+      if (!cart.length) { showToast('Your cart is empty'); return; }
+      const name = document.getElementById('checkoutName').value.trim();
+      const phone = document.getElementById('checkoutPhone').value.trim();
+      const email = document.getElementById('checkoutEmail').value.trim();
+      const state = document.getElementById('checkoutState').value.trim();
+      const address = document.getElementById('checkoutAddress').value.trim();
+      const city = document.getElementById('checkoutCity').value.trim();
+      const pin = document.getElementById('checkoutPin').value.trim();
+      const payMethod = (checkoutForm.querySelector('input[name="payMethod"]:checked') || {}).value || 'PayU Online';
+      if (!name || !address || !city) { showToast('Please fill name, address and city'); return; }
+      if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
+      if (!/^[0-9]{6}$/.test(pin)) { showToast('Enter a valid 6-digit PIN code'); return; }
+      const items = cart.map(item => PRODUCTS.find(p => p.id === item.id)).filter(Boolean);
+      if (!items.length) { showToast('Your cart is empty'); return; }
+      const total = items.reduce((sum, p) => sum + p.price, 0);
+
+      if (payMethod === 'PayU Online') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email for PayU payment'); return; }
+        if (!state) { showToast('Please enter your state'); return; }
+        const btn = document.getElementById('checkoutSubmitBtn');
+        btn.disabled = true; btn.textContent = 'Opening PayU…';
+        try {
+          const res = await fetch(PAYU_API + '/create-payment', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ source: 'expert',
+              customer: { name, phone, email, address, city, state, pincode: pin },
+              items: items.map(p => ({ id: PAYU_IDS[p.id], qty: 1 })) })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.action || !data.fields) {
+            throw new Error(data.error || 'Payment could not be started. Please try again or choose Cash on Delivery.');
+          }
+          const form = document.createElement('form');
+          form.method = 'POST'; form.action = data.action;
+          Object.entries(data.fields).forEach(([k, v]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden'; input.name = k; input.value = v;
+            form.appendChild(input);
+          });
+          document.body.appendChild(form);
+          form.submit();
+        } catch (err) {
+          errorBox.textContent = err.message || 'Payment could not be started. Your cart is saved — please try again.';
+          errorBox.classList.remove('hidden');
+          btn.disabled = false; updateCheckoutButton();
+        }
+        return;
+      }
+
       const orderId = 'MNR-' + Math.floor(100000 + Math.random() * 900000);
+      const lines = [
+        'Hi MANURR EXPERT, I want to order a renewed device:',
+        'Order Request ID: ' + orderId,
+        ...items.map(p => `- ${p.name} (${p.condition}, ${p.specs}) — ${formatINR(p.price)}`),
+        'Total: ' + formatINR(total),
+        'Payment preference: ' + payMethod,
+        '',
+        'Name: ' + name,
+        'Phone: ' + phone,
+        'Address: ' + address + ', ' + city + ' - ' + pin,
+        '',
+        'Please confirm availability & final price.'
+      ];
+      window.open('https://wa.me/918051575103?text=' + encodeURIComponent(lines.join('\n')), '_blank');
       document.getElementById('confirmedOrderId').textContent = orderId;
       checkoutForm.classList.add('hidden');
       orderConfirmedView.classList.remove('hidden');
       cart = [];
       saveCart();
+      checkoutForm.reset();
+      updateCheckoutButton();
     });
 
     document.getElementById('doneOrderBtn').addEventListener('click', () => {
@@ -1118,7 +1316,23 @@
       document.getElementById('estMetaOutput').textContent = `Turnaround: ${time} • 6-Month Repair Warranty`;
     }
 
-    document.getElementById('estDeviceType').addEventListener('change', updateEstimate);
+    const BRANDS_BY_DEVICE = {
+      'Smartphone': ['Apple', 'Samsung', 'OnePlus', 'Xiaomi', 'Google'],
+      'Laptop': ['Apple', 'Dell', 'HP', 'Lenovo', 'Samsung'],
+      'Tablet': ['Apple', 'Samsung', 'Xiaomi', 'Google', 'Lenovo'],
+      'Smartwatch': ['Apple', 'Samsung', 'Google', 'Xiaomi', 'OnePlus']
+    };
+    const BRAND_LABELS = { 'Xiaomi': 'Xiaomi / Poco', 'Google': 'Google Pixel' };
+    function syncBrandOptions() {
+      const device = document.getElementById('estDeviceType').value;
+      const brandSelect = document.getElementById('estBrand');
+      const allowed = BRANDS_BY_DEVICE[device] || BRANDS_BY_DEVICE['Smartphone'];
+      const current = brandSelect.value;
+      brandSelect.innerHTML = allowed.map(b =>
+        `<option value="${b}">${BRAND_LABELS[b] || b}</option>`).join('');
+      brandSelect.value = allowed.includes(current) ? current : allowed[0];
+    }
+    document.getElementById('estDeviceType').addEventListener('change', () => { syncBrandOptions(); updateEstimate(); });
     document.getElementById('estBrand').addEventListener('change', updateEstimate);
 
     document.querySelectorAll('.issue-btn').forEach(btn => {
@@ -1135,13 +1349,33 @@
     document.getElementById('repairBookingForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
       const city = document.getElementById('bookCity').value.trim();
       const slot = document.getElementById('bookSlot').value;
-      const model = document.getElementById('estModel').value.trim() || 'your device';
-
-      document.getElementById('bookingConfirmText').textContent = `Thank you, ${name}! Our technician will contact you for ${model} (${selectedIssue}) pickup in ${city} during ${slot}.`;
+      const device = document.getElementById('estDeviceType').value;
+      const brand = document.getElementById('estBrand').value;
+      const model = document.getElementById('estModel').value.trim() || 'not specified';
+      const estimate = document.getElementById('estPriceOutput').textContent;
+      if (!name || !city) { showToast('Please fill your name and city / pincode'); return; }
+      if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
+      const lines = [
+        'Hi MANURR EXPERT, I want to book a repair pickup:',
+        `Device: ${device} (${brand} ${model})`,
+        'Issue: ' + selectedIssue,
+        'Estimated quote: ' + estimate + ' (final price after inspection)',
+        '',
+        'Name: ' + name,
+        'Phone: ' + phone,
+        'City / Pincode: ' + city,
+        'Preferred slot: ' + slot,
+        '',
+        'Please confirm pickup.'
+      ];
+      window.open('https://wa.me/918051575103?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+      document.getElementById('bookingConfirmText').textContent = `Thank you, ${name}! WhatsApp should have opened with your ${brand} ${model} (${selectedIssue}) pickup request for ${city}, ${slot}. Please press Send there — pickup is confirmed only after our team replies on WhatsApp.`;
       document.getElementById('bookingConfirmation').classList.remove('hidden');
-      showToast('Repair pickup request confirmed!');
+      showToast('Opening WhatsApp with your pickup request');
+      e.target.reset();
     });
 
     document.getElementById('whatsappEstimateBtn').addEventListener('click', () => {
@@ -1149,9 +1383,61 @@
       const brand = document.getElementById('estBrand').value;
       const model = document.getElementById('estModel').value.trim() || 'N/A';
       const estimate = document.getElementById('estPriceOutput').textContent;
-      const msg = encodeURIComponent(`Hi MANURR EXPERT, I'd like to book a repair:\nDevice: ${device} (${brand} ${model})\nIssue: ${selectedIssue}\nEstimated Quote: ${estimate}`);
-      window.open(`https://wa.me/918051575103?text=${msg}`, '_blank');
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const city = document.getElementById('bookCity').value.trim();
+      const slot = document.getElementById('bookSlot').value;
+      const lines = [
+        "Hi MANURR EXPERT, I'd like to book a repair:",
+        `Device: ${device} (${brand} ${model})`,
+        'Issue: ' + selectedIssue,
+        'Estimated Quote: ' + estimate + ' (final price after inspection)'
+      ];
+      if (name) lines.push('Name: ' + name);
+      if (phone) lines.push('Phone: ' + phone);
+      if (city) lines.push('City / Pincode: ' + city);
+      if (name || phone || city) lines.push('Preferred slot: ' + slot);
+      window.open('https://wa.me/918051575103?text=' + encodeURIComponent(lines.join('\n')), '_blank');
     });
 
+    // ---------- PayU return ----------
+    async function handlePayuReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('payu_order_id');
+      if (!orderId) return;
+      const banner = document.getElementById('payuReturnBanner');
+      const inner = document.getElementById('payuReturnInner');
+      banner.classList.remove('hidden');
+      inner.className = 'rounded-2xl border p-4 text-sm font-semibold bg-amber-50 border-amber-200 text-amber-900';
+      inner.textContent = 'Checking your PayU payment for order ' + orderId + '…';
+      try {
+        const res = await fetch(PAYU_API + '/verify-order?order_id=' + encodeURIComponent(orderId));
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.paid) {
+          inner.className = 'rounded-2xl border p-4 text-sm font-semibold bg-emerald-50 border-emerald-200 text-emerald-900';
+          inner.textContent = 'Payment successful via PayU. Order ' + orderId + ' (' + formatINR(data.amount) + ') is confirmed — availability is checked before dispatch, and you get a full refund if the device is unavailable. Support: help@manurrindia.com • 8051575103';
+          cart = [];
+          saveCart();
+        } else if (res.ok) {
+          inner.className = 'rounded-2xl border p-4 text-sm font-semibold bg-red-50 border-red-200 text-red-900';
+          inner.textContent = 'Payment not completed for order ' + orderId + ' (status: ' + (data.status || 'unknown') + '). No amount is confirmed as paid. You can try again or choose Cash on Delivery. Support: 8051575103';
+        } else {
+          inner.textContent = 'We could not verify order ' + orderId + ' right now. If money was debited, contact us on WhatsApp 8051575103 with this order ID.';
+        }
+      } catch (e) {
+        inner.textContent = 'We could not verify order ' + orderId + ' right now. If money was debited, contact us on WhatsApp 8051575103 with this order ID.';
+      }
+      history.replaceState(null, '', window.location.pathname);
+      banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
     // ---------- Initialize ----------
-// ... existing code ... -->
+    syncBrandOptions();
+    renderProducts();
+    updateCartUI();
+    updateEstimate();
+    updateCheckoutButton();
+    handlePayuReturn();
+  </script>
+</body>
+</html>
