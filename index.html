@@ -603,6 +603,7 @@
             <li><a href="#refunds" class="hover:text-emerald-400 transition-colors">Refunds & Replacement</a></li>
             <li><a href="#shipping" class="hover:text-emerald-400 transition-colors">Shipping & Pickup</a></li>
             <li><a href="#warranty" class="hover:text-emerald-400 transition-colors">Warranty</a></li>
+            <li id="expert-admin-link-wrap"><button type="button" onclick="openExpertAdmin()" class="hover:text-emerald-400 transition-colors">Admin</button></li>
           </ul>
         </div>
 
@@ -808,6 +809,38 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
     Added to cart
+  </div>
+
+
+  <!-- Admin (Authenticator code, admin only) -->
+  <div id="expert-admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Admin">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden fade-in max-h-[92vh] flex flex-col">
+      <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">Admin</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Orders inbox — Expert orders first</p>
+        </div>
+        <button type="button" onclick="closeExpertAdmin()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500" aria-label="Close admin">&times;</button>
+      </div>
+      <div id="expert-admin-login" class="p-6 text-center">
+        <p class="text-sm text-slate-600 mb-4">Enter the 6-digit code from your Authenticator app.</p>
+        <label for="expert-admin-totp-code" class="block text-xs font-semibold text-slate-700 mb-2">Authenticator code</label>
+        <input id="expert-admin-totp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" class="w-full max-w-[220px] mx-auto block rounded-xl border border-slate-300 px-4 py-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)" onkeydown="if(event.key==='Enter')expertAdminTotpLogin()" />
+        <button id="expert-admin-login-button" type="button" onclick="expertAdminTotpLogin()" class="mt-4 w-full max-w-[220px] rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-60">Log in</button>
+        <p id="expert-admin-status" class="hidden mt-4 text-xs font-medium"></p>
+        <p class="mt-4 text-[11px] leading-relaxed text-slate-500">Email-code admin login on manurrindia.com remains available as recovery.</p>
+      </div>
+      <div id="expert-admin-panel" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+          <span id="expert-admin-email" class="text-xs font-semibold text-slate-700 truncate"></span>
+          <span class="flex gap-2 shrink-0">
+            <button type="button" onclick="loadExpertOrders()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">Refresh</button>
+            <button type="button" onclick="expertAdminLogout()" class="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50">Logout</button>
+          </span>
+        </div>
+        <div id="expert-admin-orders" class="p-5 space-y-3 overflow-y-auto text-sm"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1571,6 +1604,162 @@
     }
     window.addEventListener('hashchange', () => openPolicyFromHash(true));
 
+
+    // ---------- Admin: Authenticator (TOTP) code (admin only) ----------
+    const AUTH_API = 'https://mannurr-auth.manurressentials.workers.dev';
+    const STORE_API = 'https://mannurr-store.manurressentials.workers.dev';
+    const EXPERT_ADMIN_SESSION_KEY = 'manurr_expert_admin_session_v1';
+    let expertAdminSession = null;
+    try { expertAdminSession = JSON.parse(localStorage.getItem(EXPERT_ADMIN_SESSION_KEY) || 'null'); } catch (e) { expertAdminSession = null; }
+
+    function escapeAdminHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function setExpertAdminStatus(message, isError) {
+      const el = document.getElementById('expert-admin-status');
+      if (!el) return;
+      if (!message) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.textContent = message;
+      el.className = 'mt-4 text-xs font-medium ' + (isError ? 'text-red-600' : 'text-emerald-600');
+    }
+    function updateExpertAdminView() {
+      const signedIn = Boolean(expertAdminSession?.token && expertAdminSession.is_admin);
+      document.getElementById('expert-admin-login').classList.toggle('hidden', signedIn);
+      document.getElementById('expert-admin-panel').classList.toggle('hidden', !signedIn);
+      document.getElementById('expert-admin-panel').classList.toggle('flex', signedIn);
+      if (signedIn) document.getElementById('expert-admin-email').textContent = expertAdminSession.email || 'Admin';
+    }
+    async function expertAdminTotpLogin() {
+      const input = document.getElementById('expert-admin-totp-code');
+      const button = document.getElementById('expert-admin-login-button');
+      const code = (input?.value || '').trim();
+      if (!/^\d{6}$/.test(code)) {
+        setExpertAdminStatus('Enter the 6-digit Authenticator code.', true);
+        input?.focus();
+        return;
+      }
+      if (button) button.disabled = true;
+      setExpertAdminStatus('Verifying code…');
+      try {
+        const res = await fetch(AUTH_API + '/auth/totp-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 409) {
+          throw new Error('Authenticator is not set up yet. Set it up first on manurrindia.com Admin Portal (email-code login).');
+        }
+        if (res.status === 401) {
+          throw new Error(data.message || 'Wrong code. Check your Authenticator app and try again.');
+        }
+        if (res.status === 429) {
+          throw new Error(data.message || 'Too many attempts. Please wait a bit and try again.');
+        }
+        if (!res.ok) throw new Error(data.message || data.error || 'Login failed. Please try again.');
+        if (!data.token || !(data.admin === true || data.customer?.is_admin === true)) {
+          throw new Error('Login failed. Please try again.');
+        }
+        expertAdminSession = {
+          email: data.customer?.email,
+          is_admin: data.admin === true || data.customer?.is_admin === true,
+          token: data.token,
+          expires_at: data.expires_at,
+        };
+        localStorage.setItem(EXPERT_ADMIN_SESSION_KEY, JSON.stringify(expertAdminSession));
+        if (input) input.value = '';
+        setExpertAdminStatus('');
+        updateExpertAdminView();
+        loadExpertOrders();
+      } catch (err) {
+        setExpertAdminStatus(err.message, true);
+        input?.select();
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+    function openExpertAdmin() {
+      document.getElementById('expert-admin-modal').classList.remove('hidden');
+      updateExpertAdminView();
+      if (expertAdminSession?.token && expertAdminSession.is_admin) {
+        loadExpertOrders();
+      } else {
+        document.getElementById('expert-admin-totp-code')?.focus();
+      }
+    }
+    function closeExpertAdmin() {
+      document.getElementById('expert-admin-modal').classList.add('hidden');
+    }
+    async function expertAdminLogout() {
+      const token = expertAdminSession?.token;
+      expertAdminSession = null;
+      localStorage.removeItem(EXPERT_ADMIN_SESSION_KEY);
+      const input = document.getElementById('expert-admin-totp-code');
+      if (input) input.value = '';
+      setExpertAdminStatus('');
+      updateExpertAdminView();
+      if (token) {
+        try {
+          await fetch(AUTH_API + '/auth/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          });
+        } catch (e) { /* session already cleared locally */ }
+      }
+    }
+    async function loadExpertOrders() {
+      const box = document.getElementById('expert-admin-orders');
+      if (!box || !expertAdminSession?.token) return;
+      box.innerHTML = '<p class="text-xs text-slate-500">Loading orders…</p>';
+      try {
+        const res = await fetch(STORE_API + '/admin/orders', {
+          headers: { Authorization: 'Bearer ' + expertAdminSession.token },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 || res.status === 403) {
+          expertAdminSession = null;
+          localStorage.removeItem(EXPERT_ADMIN_SESSION_KEY);
+          updateExpertAdminView();
+          setExpertAdminStatus(data.error || 'Session expired. Sign in again.', true);
+          return;
+        }
+        if (!res.ok) throw new Error(data.error || 'Could not load orders.');
+        const orders = Array.isArray(data.orders) ? data.orders.slice() : [];
+        orders.sort((a, b) => {
+          const ae = String(a.method || '').includes('Expert') ? 0 : 1;
+          const be = String(b.method || '').includes('Expert') ? 0 : 1;
+          return ae - be || String(b.created_at).localeCompare(String(a.created_at));
+        });
+        if (!orders.length) {
+          box.innerHTML = '<p class="text-xs text-slate-500">No orders yet.</p>';
+          return;
+        }
+        box.innerHTML = orders.map(order => {
+          const items = (order.items || []).map(i =>
+            escapeAdminHtml(i.name) + ' × ' + escapeAdminHtml(i.qty)).join(', ');
+          const when = order.created_at ? new Date(order.created_at).toLocaleString('en-IN') : '';
+          return '<div class="border border-slate-200 rounded-2xl p-4">' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<span class="font-bold text-slate-900">' + escapeAdminHtml(order.id) + '</span>' +
+              '<span class="text-xs font-semibold text-emerald-700">' + escapeAdminHtml(order.status) + '</span>' +
+            '</div>' +
+            '<div class="text-xs text-slate-500 mt-1">' + escapeAdminHtml(order.method) + ' • ' + escapeAdminHtml(when) + '</div>' +
+            '<div class="text-sm mt-2">' + items + '</div>' +
+            '<div class="text-sm font-bold mt-1">' + formatINR(order.total) + '</div>' +
+            '<div class="text-xs text-slate-600 mt-2">' +
+              escapeAdminHtml(order.customer?.name) + ' • ' + escapeAdminHtml(order.customer?.phone) +
+              '<br>' + escapeAdminHtml(order.customer?.email) +
+              '<br>' + escapeAdminHtml([order.customer?.address, order.customer?.city, order.customer?.state, order.customer?.pincode].filter(Boolean).join(', ')) +
+            '</div></div>';
+        }).join('');
+      } catch (err) {
+        box.innerHTML = '<p class="text-xs text-red-600">' + escapeAdminHtml(err.message) + '</p>';
+      }
+    }
+    document.getElementById('expert-admin-modal').addEventListener('click', e => {
+      if (e.target.id === 'expert-admin-modal') closeExpertAdmin();
+    });
+
     // ---------- Initialize ----------
     syncBrandOptions();
     syncModelOptions();
@@ -1580,6 +1769,7 @@
     updateCheckoutButton();
     openPolicyFromHash(true);
     handlePayuReturn();
+    updateExpertAdminView();
   </script>
 </body>
 </html>
