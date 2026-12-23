@@ -81,6 +81,8 @@
     .drawer-panel {
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .policy-chevron { transition: transform 0.2s ease; }
+    .policy-toggle[aria-expanded="true"] .policy-chevron { transform: rotate(180deg); }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -529,30 +531,42 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Policies</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-8">Terms, Warranty & Support</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm text-slate-600 leading-relaxed">
-          <div id="terms" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Terms & Conditions</h3>
-            <p>MANURR EXPERT is operated by MANURR INDIA PVT. LTD. Renewed devices are single units; availability is confirmed before dispatch, and if a paid device is unavailable you receive a full refund. Online payments are processed by PayU; Cash on Delivery orders are confirmed on WhatsApp. Repair estimates are indicative — the final price is confirmed after inspection, before repair begins, with no advance payment for repair booking.</p>
+        <div class="flex flex-col gap-3 max-w-3xl text-sm text-slate-600 leading-relaxed">
+          <div id="terms" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="terms-panel" data-policy="terms"><span>Terms & Conditions</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="terms-panel" class="policy-panel" role="region" aria-label="Terms & Conditions" hidden>
+              <p class="px-5 pb-5">MANURR EXPERT is operated by MANURR INDIA PVT. LTD. Renewed devices are single units; availability is confirmed before dispatch, and if a paid device is unavailable you receive a full refund. Online payments are processed by PayU; Cash on Delivery orders are confirmed on WhatsApp. Repair estimates are indicative — the final price is confirmed after inspection, before repair begins, with no advance payment for repair booking.</p>
+            </div>
           </div>
-          <div id="privacy" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Privacy Policy</h3>
-            <p>Details you enter (name, phone, email, address, device details) are used only to process your order or repair booking — shared with PayU for online payment, or sent to us through WhatsApp for Cash on Delivery orders and repair bookings. We do not sell your personal details. For any privacy question, email help@manurrindia.com.</p>
+          <div id="privacy" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="privacy-panel" data-policy="privacy"><span>Privacy Policy</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="privacy-panel" class="policy-panel" role="region" aria-label="Privacy Policy" hidden>
+              <p class="px-5 pb-5">Details you enter (name, phone, email, address, device details) are used only to process your order or repair booking — shared with PayU for online payment, or sent to us through WhatsApp for Cash on Delivery orders and repair bookings. We do not sell your personal details. For any privacy question, email help@manurrindia.com.</p>
+            </div>
           </div>
-          <div id="refunds" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Refunds & Replacement</h3>
-            <p>If a renewed device is defective or different from what was confirmed, report it within 7 days of delivery for replacement, subject to inspection. Wrong or damaged delivery must be reported within 24 hours of delivery with photos. If a device you paid for online is unavailable, the full amount is refunded. Approved refunds are processed to the original payment method or bank account shared by you.</p>
+          <div id="refunds" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="refunds-panel" data-policy="refunds"><span>Refunds & Replacement</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="refunds-panel" class="policy-panel" role="region" aria-label="Refunds & Replacement" hidden>
+              <p class="px-5 pb-5">If a renewed device is defective or different from what was confirmed, report it within 7 days of delivery for replacement, subject to inspection. Wrong or damaged delivery must be reported within 24 hours of delivery with photos. If a device you paid for online is unavailable, the full amount is refunded. Approved refunds are processed to the original payment method or bank account shared by you.</p>
+            </div>
           </div>
-          <div id="shipping" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Shipping & Pickup</h3>
-            <p>Confirmed orders are dispatched within 2–3 business days. Delivery charges, if any, are confirmed on WhatsApp before dispatch. Doorstep repair pickup is available in serviceable areas and is confirmed on WhatsApp; please back up your data before handing over a device for repair.</p>
+          <div id="shipping" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="shipping-panel" data-policy="shipping"><span>Shipping & Pickup</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="shipping-panel" class="policy-panel" role="region" aria-label="Shipping & Pickup" hidden>
+              <p class="px-5 pb-5">Confirmed orders are dispatched within 2–3 business days. Delivery charges, if any, are confirmed on WhatsApp before dispatch. Doorstep repair pickup is available in serviceable areas and is confirmed on WhatsApp; please back up your data before handing over a device for repair.</p>
+            </div>
           </div>
-          <div id="warranty" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Warranty</h3>
-            <p>Renewed devices carry the warranty period shown on the listing (6 or 12 months) covering functional defects. Repairs carry a 6-month warranty on the repaired part. Physical damage, liquid damage after delivery/repair, and unauthorised repairs are not covered.</p>
+          <div id="warranty" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="warranty-panel" data-policy="warranty"><span>Warranty</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="warranty-panel" class="policy-panel" role="region" aria-label="Warranty" hidden>
+              <p class="px-5 pb-5">Renewed devices carry the warranty period shown on the listing (6 or 12 months) covering functional defects. Repairs carry a 6-month warranty on the repaired part. Physical damage, liquid damage after delivery/repair, and unauthorised repairs are not covered.</p>
+            </div>
           </div>
-          <div id="contact-details" class="rounded-2xl border border-slate-200 p-5">
-            <h3 class="font-extrabold text-slate-900 mb-2">Contact Us</h3>
-            <p>MANURR INDIA PVT. LTD.<br />Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br />Email: <a href="mailto:help@manurrindia.com" class="text-emerald-700 font-semibold hover:underline">help@manurrindia.com</a><br />Phone / WhatsApp: <a href="tel:+918051575103" class="text-emerald-700 font-semibold hover:underline">+91 8051575103</a></p>
+          <div id="contact-details" class="policy-item rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
+            <h3><button type="button" class="policy-toggle w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-extrabold text-slate-900 hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="contact-details-panel" data-policy="contact-details"><span>Contact Us</span><span class="policy-chevron shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></span></button></h3>
+            <div id="contact-details-panel" class="policy-panel" role="region" aria-label="Contact Us" hidden>
+              <p class="px-5 pb-5">MANURR INDIA PVT. LTD.<br />Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br />Email: <a href="mailto:help@manurrindia.com" class="text-emerald-700 font-semibold hover:underline">help@manurrindia.com</a><br />Phone / WhatsApp: <a href="tel:+918051575103" class="text-emerald-700 font-semibold hover:underline">+91 8051575103</a></p>
+            </div>
           </div>
         </div>
       </div>
@@ -587,6 +601,8 @@
             <li><a href="#terms" class="hover:text-emerald-400 transition-colors">Terms & Conditions</a></li>
             <li><a href="#privacy" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
             <li><a href="#refunds" class="hover:text-emerald-400 transition-colors">Refunds & Replacement</a></li>
+            <li><a href="#shipping" class="hover:text-emerald-400 transition-colors">Shipping & Pickup</a></li>
+            <li><a href="#warranty" class="hover:text-emerald-400 transition-colors">Warranty</a></li>
           </ul>
         </div>
 
@@ -1496,6 +1512,65 @@
       banner.scrollIntoView({ behavior: 'smooth' });
     }
 
+
+    // ---------- Tappable policies (accordion) ----------
+    const POLICY_IDS = ['terms', 'privacy', 'refunds', 'shipping', 'warranty', 'contact-details'];
+    const POLICY_HASH_ALIASES = {
+      'terms-and-conditions': 'terms',
+      'privacy-policy': 'privacy',
+      'refunds-and-replacement': 'refunds',
+      'refunds-and-cancellations': 'refunds',
+      'shipping-and-pickup': 'shipping',
+      'shipping-and-delivery': 'shipping',
+      'contact-us': 'contact-details',
+      'contact-details': 'contact-details'
+    };
+    function policyIdFromHash(hash) {
+      const key = String(hash || '').replace(/^#/, '');
+      if (POLICY_IDS.includes(key)) return key;
+      return POLICY_HASH_ALIASES[key] || null;
+    }
+    function setPolicyOpen(id, open) {
+      const item = document.getElementById(id);
+      if (!item) return;
+      const toggle = item.querySelector('.policy-toggle');
+      const panel = document.getElementById(id + '-panel');
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (panel) {
+        panel.hidden = !open;
+        panel.classList.toggle('fade-in', open);
+      }
+    }
+    function openPolicy(id, scroll) {
+      POLICY_IDS.forEach(other => setPolicyOpen(other, other === id));
+      if (scroll) {
+        const item = document.getElementById(id);
+        if (item) item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    document.querySelectorAll('.policy-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const id = toggle.getAttribute('data-policy');
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        if (isOpen) setPolicyOpen(id, false);
+        else openPolicy(id, false);
+      });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      const id = policyIdFromHash(link.getAttribute('href'));
+      if (!id) return;
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        history.replaceState(null, '', '#' + id);
+        openPolicy(id, true);
+      });
+    });
+    function openPolicyFromHash(scroll) {
+      const id = policyIdFromHash(window.location.hash);
+      if (id) openPolicy(id, scroll);
+    }
+    window.addEventListener('hashchange', () => openPolicyFromHash(true));
+
     // ---------- Initialize ----------
     syncBrandOptions();
     syncModelOptions();
@@ -1503,6 +1578,7 @@
     updateCartUI();
     updateEstimate();
     updateCheckoutButton();
+    openPolicyFromHash(true);
     handlePayuReturn();
   </script>
 </body>
