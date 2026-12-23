@@ -103,17 +103,17 @@
 
   <!-- Sticky Glassmorphic Navbar -->
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
         <!-- Logo -->
         <a href="#" class="flex items-center gap-2.5 shrink-0 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
             </svg>
           </div>
           <div class="leading-tight">
-            <span class="block font-extrabold text-lg tracking-tight text-slate-900">MANURR <span class="text-emerald-600">EXPERT</span></span>
+            <span class="block font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">MANURR <span class="text-emerald-600">EXPERT</span></span>
             <span class="block text-[10px] font-medium uppercase tracking-wider text-slate-500 -mt-0.5">MANURR INDIA PVT. LTD.</span>
           </div>
         </a>
@@ -127,7 +127,7 @@
         </nav>
 
         <!-- Search & Cart Actions -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-1 md:flex-none justify-end">
+        <div class="flex items-center gap-1.5 sm:gap-3 flex-1 md:flex-none justify-end">
           <div class="relative hidden sm:block w-full max-w-[220px] lg:max-w-[260px]">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8" />
@@ -136,7 +136,16 @@
             <input id="navSearchInput" type="text" placeholder="Search iPhone, MacBook..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:bg-white transition-all" />
           </div>
 
-          <button id="cartToggleBtn" type="button" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm" aria-label="Open Cart">
+          <!-- Customer account -->
+          <div id="accountArea" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="loginBtn" type="button" onclick="openCustomerLogin()" class="px-2.5 sm:px-3 py-2 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs sm:text-sm font-bold transition-colors">Login</button>
+            <span id="accountAvatar" class="hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold items-center justify-center" aria-hidden="true"></span>
+            <span id="accountLabel" class="hidden md:inline max-w-[150px] truncate text-xs font-semibold text-slate-700"></span>
+            <button id="adminAccessBtn" type="button" onclick="openExpertAdmin()" class="hidden px-2 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-bold transition-colors">Admin</button>
+            <button id="logoutBtn" type="button" onclick="customerLogout()" aria-label="Logout" title="Logout" class="hidden px-2 sm:px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors"><span class="hidden sm:inline">Logout</span><svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg></button>
+          </div>
+
+          <button id="cartToggleBtn" type="button" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm" aria-label="Open Cart">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
@@ -145,7 +154,7 @@
           </button>
 
           <!-- Mobile Menu Button -->
-          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-1.5 sm:p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -435,6 +444,10 @@
             <p class="text-sm text-slate-500 mt-1">No advance payment required. Your request opens in WhatsApp — pickup is confirmed when our team replies. Pay only after successful repair.</p>
 
             <form id="repairBookingForm" class="mt-6 space-y-4">
+              <div id="bookSavedAddressWrap" class="hidden">
+                <label for="bookSavedAddressSelect" class="block text-xs font-semibold text-slate-700 mb-1">Saved address</label>
+                <select id="bookSavedAddressSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              </div>
               <div>
                 <label for="bookName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
                 <input id="bookName" name="name" autocomplete="name" type="text" required placeholder="Rahul Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
@@ -729,6 +742,13 @@
           <span id="checkoutTotalDisplay" class="font-extrabold text-emerald-700 text-lg">₹0</span>
         </div>
 
+        <p id="checkoutLoginTip" class="text-xs text-slate-500">Login for faster checkout — <button type="button" onclick="openCustomerLogin()" class="font-bold text-emerald-700 hover:underline">Login</button> to use your saved address.</p>
+
+        <div id="checkoutSavedAddressWrap" class="hidden">
+          <label for="checkoutSavedAddressSelect" class="block text-xs font-semibold text-slate-700 mb-1">Saved address</label>
+          <select id="checkoutSavedAddressSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+        </div>
+
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label for="checkoutName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
@@ -811,6 +831,42 @@
     Added to cart
   </div>
 
+
+  <!-- Customer login (email code, same account as manurrindia.com) -->
+  <div id="customerLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="customerLoginTitle">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden fade-in">
+      <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <h3 id="customerLoginTitle" class="text-xl font-extrabold text-slate-900">Login</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Same account as manurrindia.com — saved addresses included.</p>
+        </div>
+        <button type="button" onclick="closeCustomerLogin()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500" aria-label="Close login">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="loginEmailStep" class="space-y-3">
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1">Email address</label>
+            <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" onkeydown="if(event.key==='Enter')sendLoginCode()" />
+          </div>
+          <button id="sendLoginCodeBtn" type="button" onclick="sendLoginCode()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-60">Send code</button>
+          <p class="text-[11px] text-slate-500 text-center">We email you a 6-digit code. No password needed.</p>
+        </div>
+        <div id="loginCodeStep" class="hidden space-y-3">
+          <p class="text-sm text-slate-600">Code sent to <strong id="loginEmailShown" class="text-slate-900"></strong></p>
+          <div>
+            <label for="loginCode" class="block text-xs font-semibold text-slate-700 mb-1">6-digit code</label>
+            <input id="loginCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)" onkeydown="if(event.key==='Enter')verifyLoginCode()" />
+          </div>
+          <button id="verifyLoginCodeBtn" type="button" onclick="verifyLoginCode()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-60">Verify &amp; login</button>
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <button type="button" onclick="backToLoginEmail()" class="text-slate-500 hover:text-slate-800">Use another email</button>
+            <button id="resendLoginCodeBtn" type="button" onclick="sendLoginCode(true)" class="text-emerald-700 hover:underline disabled:opacity-60">Resend code</button>
+          </div>
+        </div>
+        <p id="loginStatus" class="hidden text-xs font-medium text-center" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- Admin (Authenticator code, admin only) -->
   <div id="expert-admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Admin">
@@ -1248,6 +1304,8 @@
       checkoutForm.classList.remove('hidden');
       orderConfirmedView.classList.add('hidden');
       checkoutModal.classList.remove('hidden');
+      updateCheckoutLoginTip();
+      applySavedAddressToCheckout(false);
     });
 
     document.getElementById('closeCheckoutBtn').addEventListener('click', () => checkoutModal.classList.add('hidden'));
@@ -1285,6 +1343,7 @@
       if (!name || !address || !city) { showToast('Please fill name, address and city'); return; }
       if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
       if (!/^[0-9]{6}$/.test(pin)) { showToast('Enter a valid 6-digit PIN code'); return; }
+      saveAddressFromCheckout({ name, phone, address, city, state, pin });
       const items = cart.map(item => PRODUCTS.find(p => p.id === item.id)).filter(Boolean);
       if (!items.length) { showToast('Your cart is empty'); return; }
       const total = items.reduce((sum, p) => sum + p.price, 0);
@@ -1472,6 +1531,7 @@
       const estimate = document.getElementById('estPriceOutput').textContent;
       if (!name || !city) { showToast('Please fill your name and city / pincode'); return; }
       if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
+      saveAddressFromBooking(name, phone, city);
       const lines = [
         'Hi MANURR EXPERT, I want to book a repair pickup:',
         `Device: ${device} (${brand} ${model})`,
@@ -1490,6 +1550,7 @@
       document.getElementById('bookingConfirmation').classList.remove('hidden');
       showToast('Opening WhatsApp with your pickup request');
       e.target.reset();
+      applySavedAddressToBooking();
     });
 
     document.getElementById('whatsappEstimateBtn').addEventListener('click', () => {
@@ -1604,6 +1665,354 @@
     }
     window.addEventListener('hashchange', () => openPolicyFromHash(true));
 
+
+
+    // ---------- Customer login: email code (same account as manurrindia.com) ----------
+    const CUSTOMER_AUTH_API = 'https://mannurr-auth.manurressentials.workers.dev';
+    const CUSTOMER_SESSION_KEY = 'manurr_essentials_customer_session_v1';
+    let customerSession = null;
+    let savedAddresses = [];
+    let loginEmailPending = '';
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_SESSION_KEY) || 'null');
+      if (saved && saved.email && saved.token) {
+        customerSession = { email: saved.email, token: saved.token, expires_at: saved.expires_at, is_admin: saved.is_admin === true };
+      }
+    } catch (e) { customerSession = null; }
+
+    function customerAuthHeaders() {
+      return customerSession?.token ? { Authorization: 'Bearer ' + customerSession.token } : {};
+    }
+    function persistCustomerSession() {
+      if (customerSession) localStorage.setItem(CUSTOMER_SESSION_KEY, JSON.stringify(customerSession));
+      else localStorage.removeItem(CUSTOMER_SESSION_KEY);
+    }
+    function setLoginStatus(message, isError) {
+      const el = document.getElementById('loginStatus');
+      if (!el) return;
+      if (!message) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.textContent = message;
+      el.className = 'text-xs font-medium text-center ' + (isError ? 'text-red-600' : 'text-emerald-600');
+    }
+    function updateCheckoutLoginTip() {
+      const tip = document.getElementById('checkoutLoginTip');
+      if (tip) tip.classList.toggle('hidden', Boolean(customerSession));
+    }
+    function updateAccountUI() {
+      const loggedIn = Boolean(customerSession);
+      const isAdmin = Boolean(customerSession?.is_admin);
+      document.getElementById('loginBtn').classList.toggle('hidden', loggedIn);
+      const avatar = document.getElementById('accountAvatar');
+      avatar.classList.toggle('hidden', !loggedIn || isAdmin);
+      avatar.classList.toggle('flex', loggedIn && !isAdmin);
+      avatar.textContent = loggedIn ? customerSession.email.charAt(0).toUpperCase() : '';
+      avatar.title = loggedIn ? customerSession.email : '';
+      const label = document.getElementById('accountLabel');
+      label.textContent = loggedIn ? customerSession.email : '';
+      label.title = loggedIn ? customerSession.email : '';
+      document.getElementById('adminAccessBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
+      updateCheckoutLoginTip();
+      renderSavedAddressSelectors();
+    }
+    function openCustomerLogin() {
+      if (customerSession) return;
+      setLoginStatus('');
+      document.getElementById('customerLoginModal').classList.remove('hidden');
+      const emailInput = document.getElementById('loginEmail');
+      if (!loginEmailPending) setTimeout(() => emailInput?.focus(), 50);
+      else setTimeout(() => document.getElementById('loginCode')?.focus(), 50);
+    }
+    function closeCustomerLogin() {
+      document.getElementById('customerLoginModal').classList.add('hidden');
+    }
+    function backToLoginEmail() {
+      loginEmailPending = '';
+      document.getElementById('loginCodeStep').classList.add('hidden');
+      document.getElementById('loginEmailStep').classList.remove('hidden');
+      document.getElementById('loginCode').value = '';
+      setLoginStatus('');
+      document.getElementById('loginEmail')?.focus();
+    }
+    async function sendLoginCode(isResend) {
+      const email = (isResend && loginEmailPending)
+        ? loginEmailPending
+        : document.getElementById('loginEmail').value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setLoginStatus('Enter a valid email address.', true);
+        document.getElementById('loginEmail')?.focus();
+        return;
+      }
+      const btn = document.getElementById(isResend ? 'resendLoginCodeBtn' : 'sendLoginCodeBtn');
+      if (btn) btn.disabled = true;
+      setLoginStatus('Sending code…');
+      try {
+        const res = await fetch(CUSTOMER_AUTH_API + '/auth/request-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'Could not send the code. Please try again.');
+        loginEmailPending = email;
+        document.getElementById('loginEmailShown').textContent = email;
+        document.getElementById('loginEmailStep').classList.add('hidden');
+        document.getElementById('loginCodeStep').classList.remove('hidden');
+        setLoginStatus('Code sent. Check your email inbox.');
+        document.getElementById('loginCode')?.focus();
+      } catch (err) {
+        setLoginStatus(err.message, true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+    async function verifyLoginCode() {
+      const code = document.getElementById('loginCode').value.trim();
+      if (!loginEmailPending) { backToLoginEmail(); return; }
+      if (!/^\d{6}$/.test(code)) {
+        setLoginStatus('Enter the 6-digit code from your email.', true);
+        document.getElementById('loginCode')?.focus();
+        return;
+      }
+      const btn = document.getElementById('verifyLoginCodeBtn');
+      if (btn) btn.disabled = true;
+      setLoginStatus('Verifying code…');
+      try {
+        const res = await fetch(CUSTOMER_AUTH_API + '/auth/verify-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: loginEmailPending, code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.token || !data.customer?.email) {
+          throw new Error(data.message || 'Incorrect code. Please try again.');
+        }
+        customerSession = {
+          email: data.customer.email,
+          token: data.token,
+          expires_at: data.expires_at,
+          is_admin: data.admin === true || data.customer.is_admin === true,
+        };
+        persistCustomerSession();
+        syncAdminSessionFromCustomer();
+        document.getElementById('loginCode').value = '';
+        loginEmailPending = '';
+        backToLoginEmail();
+        closeCustomerLogin();
+        updateAccountUI();
+        showToast('Logged in as ' + customerSession.email);
+        await loadSavedAddresses();
+        applySavedAddressToCheckout(true);
+        applySavedAddressToBooking();
+      } catch (err) {
+        setLoginStatus(err.message, true);
+        document.getElementById('loginCode')?.select();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+    function syncAdminSessionFromCustomer() {
+      if (customerSession?.is_admin && customerSession.token) {
+        expertAdminSession = {
+          email: customerSession.email,
+          is_admin: true,
+          token: customerSession.token,
+          expires_at: customerSession.expires_at,
+        };
+        localStorage.setItem(EXPERT_ADMIN_SESSION_KEY, JSON.stringify(expertAdminSession));
+        updateExpertAdminView();
+      }
+    }
+    async function customerLogout() {
+      const token = customerSession?.token;
+      customerSession = null;
+      savedAddresses = [];
+      persistCustomerSession();
+      if (expertAdminSession?.token && expertAdminSession.token === token) {
+        expertAdminSession = null;
+        localStorage.removeItem(EXPERT_ADMIN_SESSION_KEY);
+        updateExpertAdminView();
+      }
+      updateAccountUI();
+      showToast('Logged out');
+      if (token) {
+        try {
+          await fetch(CUSTOMER_AUTH_API + '/auth/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          });
+        } catch (e) { /* session already cleared locally */ }
+      }
+    }
+    async function loadSavedAddresses() {
+      if (!customerSession?.token) { savedAddresses = []; renderSavedAddressSelectors(); return; }
+      try {
+        const res = await fetch(CUSTOMER_AUTH_API + '/auth/addresses', { headers: customerAuthHeaders() });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          customerSession = null;
+          savedAddresses = [];
+          persistCustomerSession();
+          updateAccountUI();
+          return;
+        }
+        if (!res.ok) throw new Error(data.message || 'Could not load saved addresses.');
+        savedAddresses = Array.isArray(data.addresses) ? data.addresses : [];
+      } catch (e) {
+        savedAddresses = [];
+      }
+      renderSavedAddressSelectors();
+    }
+    function savedAddressLabel(a) {
+      return [a.name, a.city, a.pincode].filter(Boolean).join(' — ') + (a.is_default ? ' (Default)' : '');
+    }
+    function renderSavedAddressSelectors() {
+      [['checkoutSavedAddressWrap', 'checkoutSavedAddressSelect'],
+       ['bookSavedAddressWrap', 'bookSavedAddressSelect']].forEach(([wrapId, selectId]) => {
+        const wrap = document.getElementById(wrapId);
+        const select = document.getElementById(selectId);
+        if (!wrap || !select) return;
+        const show = Boolean(customerSession) && savedAddresses.length > 0;
+        wrap.classList.toggle('hidden', !show);
+        if (!show) { select.innerHTML = ''; return; }
+        const current = select.value;
+        select.innerHTML = savedAddresses.map(a => {
+          const opt = document.createElement('option');
+          opt.value = a.id;
+          opt.textContent = savedAddressLabel(a);
+          return opt.outerHTML;
+        }).join('');
+        const preferred = savedAddresses.find(a => a.id === current)
+          || savedAddresses.find(a => a.is_default) || savedAddresses[0];
+        if (preferred) select.value = preferred.id;
+      });
+    }
+    function selectedSavedAddress(selectId) {
+      const id = document.getElementById(selectId)?.value;
+      return savedAddresses.find(a => a.id === id)
+        || savedAddresses.find(a => a.is_default) || savedAddresses[0] || null;
+    }
+    function setFieldValue(id, value) {
+      const el = document.getElementById(id);
+      if (el && value) el.value = value;
+    }
+    function applySavedAddressToCheckout(force) {
+      if (!customerSession) return;
+      setFieldValue('checkoutEmail', customerSession.email);
+      const a = selectedSavedAddress('checkoutSavedAddressSelect');
+      if (!a) return;
+      if (!force && document.getElementById('checkoutName').value.trim()) return;
+      setFieldValue('checkoutName', a.name);
+      setFieldValue('checkoutPhone', a.phone);
+      setFieldValue('checkoutState', a.state);
+      setFieldValue('checkoutAddress', [a.address_line1, a.address_line2].filter(Boolean).join(', '));
+      setFieldValue('checkoutCity', a.city);
+      setFieldValue('checkoutPin', a.pincode);
+    }
+    function applySavedAddressToBooking() {
+      if (!customerSession) return;
+      const a = selectedSavedAddress('bookSavedAddressSelect');
+      if (!a) return;
+      setFieldValue('bookName', a.name);
+      setFieldValue('bookPhone', a.phone);
+      setFieldValue('bookCity', [a.city, a.pincode].filter(Boolean).join(' / '));
+    }
+    function saveAddressFromCheckout(details) {
+      // Best effort only — never blocks PayU / WhatsApp checkout.
+      try {
+        if (!customerSession?.token || !details.state) return;
+        const addressLine = details.address.slice(0, 200);
+        const already = savedAddresses.some(a =>
+          a.phone === details.phone && a.pincode === details.pin &&
+          [a.address_line1, a.address_line2].filter(Boolean).join(', ') === details.address);
+        if (already) return;
+        fetch(CUSTOMER_AUTH_API + '/auth/addresses', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json', ...customerAuthHeaders() },
+          body: JSON.stringify({
+            name: details.name,
+            phone: details.phone,
+            address_line1: addressLine,
+            address_line2: '',
+            city: details.city,
+            state: details.state,
+            pincode: details.pin,
+            is_default: savedAddresses.length === 0,
+          }),
+        }).then(async res => {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.address) {
+            savedAddresses.push(data.address);
+            renderSavedAddressSelectors();
+          }
+        }).catch(() => { /* saving must never block checkout */ });
+      } catch (e) { /* saving must never block checkout */ }
+    }
+    function saveAddressFromBooking(name, phone, cityPin) {
+      // Booking collects name/phone/city-PIN only, so update the saved
+      // address in place; with no saved address there is not enough
+      // detail to create one. Best effort — never blocks WhatsApp.
+      try {
+        if (!customerSession?.token || !savedAddresses.length) return;
+        const a = selectedSavedAddress('bookSavedAddressSelect');
+        if (!a) return;
+        const pinMatch = cityPin.match(/\b[1-9]\d{5}\b/);
+        const pin = pinMatch ? pinMatch[0] : a.pincode;
+        const city = cityPin.replace(/\b[1-9]\d{5}\b/, '').replace(/[\/,]/g, ' ').trim().replace(/\s+/g, ' ') || a.city;
+        if (a.name === name && a.phone === phone && a.city === city && a.pincode === pin) return;
+        fetch(CUSTOMER_AUTH_API + '/auth/addresses/' + encodeURIComponent(a.id), {
+          method: 'PUT',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json', ...customerAuthHeaders() },
+          body: JSON.stringify({
+            name, phone,
+            address_line1: a.address_line1,
+            address_line2: a.address_line2 || '',
+            city, state: a.state, pincode: pin,
+            is_default: Boolean(a.is_default),
+          }),
+        }).then(async res => {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.address) {
+            const i = savedAddresses.findIndex(x => x.id === a.id);
+            if (i >= 0) savedAddresses[i] = data.address;
+            renderSavedAddressSelectors();
+          }
+        }).catch(() => { /* saving must never block booking */ });
+      } catch (e) { /* saving must never block booking */ }
+    }
+    document.getElementById('checkoutSavedAddressSelect')?.addEventListener('change', () => applySavedAddressToCheckout(true));
+    document.getElementById('bookSavedAddressSelect')?.addEventListener('change', () => applySavedAddressToBooking());
+    document.getElementById('customerLoginModal').addEventListener('click', e => {
+      if (e.target.id === 'customerLoginModal') closeCustomerLogin();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeCustomerLogin();
+    });
+    async function initCustomerAuth() {
+      updateAccountUI();
+      if (!customerSession?.token) return;
+      try {
+        const res = await fetch(CUSTOMER_AUTH_API + '/auth/me', { headers: customerAuthHeaders() });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.customer?.email) throw new Error('session expired');
+        customerSession.email = data.customer.email;
+        customerSession.is_admin = data.admin === true || data.customer.is_admin === true;
+        if (data.expires_at) customerSession.expires_at = data.expires_at;
+        persistCustomerSession();
+        syncAdminSessionFromCustomer();
+        updateAccountUI();
+        await loadSavedAddresses();
+        applySavedAddressToCheckout(false);
+        applySavedAddressToBooking();
+      } catch (e) {
+        customerSession = null;
+        savedAddresses = [];
+        persistCustomerSession();
+        updateAccountUI();
+      }
+    }
 
     // ---------- Admin: Authenticator (TOTP) code (admin only) ----------
     const AUTH_API = 'https://mannurr-auth.manurressentials.workers.dev';
@@ -1770,6 +2179,7 @@
     openPolicyFromHash(true);
     handlePayuReturn();
     updateExpertAdminView();
+    initCustomerAuth();
   </script>
 </body>
 </html>
