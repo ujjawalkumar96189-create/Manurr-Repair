@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="expert-site-version" content="2026-12-26-glossy-strong-v2" />
+  <meta name="expert-site-version" content="2026-12-26-invisible-glass-v3" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -244,6 +244,103 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(0,0,0,.16), 0 12px 26px rgba(5,150,105,.38);
     }
     @media (prefers-reduced-motion: reduce) { .fade-in, .expert-hero::before { animation: none; } }
+
+    /* INVISIBLE GLASS glassmorphism — 2026-12-26 v3: background visible THROUGH frosted glass */
+    body {
+      background:
+        radial-gradient(720px 520px at 8% 6%, rgba(52,211,153,.85), rgba(52,211,153,0) 62%),
+        radial-gradient(760px 560px at 94% 12%, rgba(96,165,250,.85), rgba(96,165,250,0) 62%),
+        radial-gradient(680px 520px at 82% 58%, rgba(232,121,249,.62), rgba(232,121,249,0) 64%),
+        radial-gradient(700px 540px at 6% 82%, rgba(251,191,36,.55), rgba(251,191,36,0) 64%),
+        radial-gradient(620px 480px at 48% 42%, rgba(45,212,191,.55), rgba(45,212,191,0) 66%),
+        linear-gradient(155deg, #d1fae5 0%, #dbeafe 36%, #fae8ff 68%, #fef3c7 100%);
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(420px 320px at 22% 28%, rgba(16,185,129,.55), transparent 65%),
+        radial-gradient(460px 340px at 78% 36%, rgba(59,130,246,.50), transparent 65%),
+        radial-gradient(400px 300px at 62% 84%, rgba(217,70,239,.38), transparent 65%),
+        radial-gradient(380px 280px at 14% 92%, rgba(249,115,22,.34), transparent 65%);
+    }
+    /* every white/opaque surface becomes transparent frosted glass */
+    .bg-white, .bg-slate-50, .bg-slate-100, article, .rounded-3xl, .rounded-2xl,
+    .glass-nav, .expert-hero, section.py-14, .drawer-panel {
+      background-color: rgba(255,255,255,.34) !important;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.16) 42%, rgba(255,255,255,.30) 100%) !important;
+      backdrop-filter: blur(18px) saturate(1.7) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.7) !important;
+      border: 1px solid rgba(255,255,255,.75) !important;
+      box-shadow: 0 18px 44px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35), inset 1px 0 0 rgba(255,255,255,.45) !important;
+    }
+    .glass-nav, .expert-hero { background-color: rgba(255,255,255,.22) !important; border-left:0 !important; border-right:0 !important; border-top:0 !important; }
+    #productGrid article { background-color: rgba(255,255,255,.30) !important; }
+    #productGrid article > div:first-child { background: rgba(255,255,255,.18) !important; backdrop-filter: blur(10px) saturate(1.5); -webkit-backdrop-filter: blur(10px) saturate(1.5); }
+    #productGrid article::after { background: linear-gradient(118deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.08) 32%, transparent 50%, rgba(255,255,255,.22) 82%, transparent 95%); }
+    /* modals / Admin / chat: still glass, a bit more frost for readability */
+    #expert-chat-panel, #expert-admin-card, .drawer-panel,
+    div[class*="max-w-sm"], div[class*="max-w-lg"], div[class*="max-w-md"] {
+      background-color: rgba(255,255,255,.58) !important;
+      background-image: linear-gradient(140deg, rgba(255,255,255,.72), rgba(255,255,255,.34) 55%, rgba(209,250,229,.42)) !important;
+      backdrop-filter: blur(24px) saturate(1.8) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(1.8) !important;
+      border: 1px solid rgba(255,255,255,.85) !important;
+      box-shadow: 0 30px 70px rgba(15,23,42,.26), inset 0 1px 0 #fff !important;
+    }
+    /* buttons / tabs / options: glass pills; primary stays translucent emerald */
+    button, a[class*="rounded"], .cat-btn, .cond-btn, .expert-admin-tab {
+      backdrop-filter: blur(14px) saturate(1.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6);
+      border: 1px solid rgba(255,255,255,.70);
+      box-shadow: 0 10px 24px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.30);
+    }
+    button.bg-white, a.bg-white, .cat-btn.bg-white, .cond-btn.bg-white, .expert-admin-tab:not([aria-selected="true"]) {
+      background-color: rgba(255,255,255,.34) !important;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.14)) !important;
+      color: #0f172a !important;
+    }
+    .bg-emerald-600, .bg-emerald-500, #expert-chat-button {
+      background-color: rgba(5,150,105,.78) !important;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,.05) 48%, rgba(0,0,0,.10)) !important;
+      color:#fff !important;
+    }
+    .bg-slate-900, .cond-btn.bg-slate-900 {
+      background-color: rgba(15,23,42,.72) !important;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.04) 50%) !important;
+    }
+    input, select, textarea {
+      background-color: rgba(255,255,255,.42) !important;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.18)) !important;
+      backdrop-filter: blur(14px) saturate(1.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6);
+      border: 1px solid rgba(255,255,255,.80) !important;
+      color:#0f172a !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 20px rgba(15,23,42,.10) !important;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(51,65,85,.72) !important; }
+    /* dark sections become dark invisible glass */
+    section#repair {
+      background-color: rgba(15,23,42,.52) !important;
+      background-image: linear-gradient(140deg, rgba(255,255,255,.20), rgba(255,255,255,.04) 45%, rgba(52,211,153,.16)) !important;
+      backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border-top:1px solid rgba(255,255,255,.55); border-bottom:1px solid rgba(255,255,255,.35);
+    }
+    section#repair .bg-white { background-color: rgba(255,255,255,.46) !important; }
+    footer#contact {
+      background-color: rgba(2,6,23,.58) !important;
+      background-image: linear-gradient(140deg, rgba(255,255,255,.18), rgba(255,255,255,.03) 50%) !important;
+      backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border-top:1px solid rgba(255,255,255,.55) !important;
+    }
+    body > div.bg-slate-900 {
+      background-color: rgba(2,6,23,.62) !important;
+      backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6);
+      border-bottom:1px solid rgba(255,255,255,.45);
+    }
+    .border-slate-200, .border-slate-300, .border-slate-100 { border-color: rgba(255,255,255,.70) !important; }
+    .shadow-sm, .shadow-xl, .shadow-2xl { box-shadow: 0 18px 44px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.9) !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
