@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="expert-site-version" content="2026-12-26-admin-portal-chat-v1" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -82,6 +83,22 @@
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .policy-chevron { transition: transform 0.2s ease; }
+    /* Full Admin Portal + customer chat: mobile full-height, always scrollable */
+    #expert-admin-modal { padding: 0; align-items: stretch; justify-content: stretch; }
+    #expert-admin-card { width: 100%; max-width: 64rem; height: 100dvh; max-height: 100dvh; margin: 0 auto; border-radius: 0; display: flex; flex-direction: column; overflow: hidden; }
+    @media (min-width: 640px) { #expert-admin-modal { padding: 1rem; align-items: center; } #expert-admin-card { height: min(94dvh, 100%); max-height: 94dvh; border-radius: 1.5rem; } }
+    #expert-admin-header { position: sticky; top: 0; z-index: 3; flex: 0 0 auto; }
+    #expert-admin-login { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    #expert-admin-panel { flex: 1 1 auto; min-height: 0; }
+    #expert-admin-tabs { flex: 0 0 auto; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #expert-admin-tabs::-webkit-scrollbar { display: none; }
+    .expert-admin-tab { flex: 0 0 auto; white-space: nowrap; }
+    .expert-admin-page { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .expert-admin-page *, #expert-admin-orders * { min-width: 0; overflow-wrap: anywhere; }
+    #expert-admin-orders { overflow-x: hidden; }
+    #expert-chat-panel { height: min(620px, calc(100dvh - 96px)); max-height: calc(100dvh - 96px); }
+    #expert-chat-messages { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    #expert-chat-messages * { overflow-wrap: anywhere; }
     .policy-toggle[aria-expanded="true"] .policy-chevron { transform: rotate(180deg); }
   </style>
 </head>
@@ -106,14 +123,14 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
         <!-- Logo -->
-        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <a href="#" id="expert-brand-link" class="flex items-center gap-2.5 shrink-0 group min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
             </svg>
           </div>
           <div class="leading-tight">
-            <span class="block font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">MANURR <span class="text-emerald-600">EXPERT</span></span>
+            <span id="expert-brand-name" class="block font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">MANURR <span class="text-emerald-600">EXPERT</span></span>
             <span class="block text-[10px] font-medium uppercase tracking-wider text-slate-500 -mt-0.5">MANURR INDIA PVT. LTD.</span>
           </div>
         </a>
@@ -608,10 +625,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
-            <span class="font-extrabold text-lg text-white">MANURR <span class="text-emerald-400">EXPERT</span></span>
+            <span id="expert-footer-brand-name" class="font-extrabold text-lg text-white">MANURR <span class="text-emerald-400">EXPERT</span></span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
-            A brand of <strong>MANURR INDIA PVT. LTD.</strong> — quality-checked renewed devices and expert doorstep gadget repairs.<br /><span class="block mt-2">Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201</span>
+            A brand of <strong id="expert-company-legal">MANURR INDIA PVT. LTD.</strong> — <span id="expert-company-about">quality-checked renewed devices and expert doorstep gadget repairs.</span><br /><span id="expert-company-address" class="block mt-2">Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201</span>
           </p>
         </div>
 
@@ -634,8 +651,8 @@
         <div>
           <h4 class="text-sm font-bold text-white mb-3">Customer Support</h4>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li>Email: <a href="mailto:help@manurrindia.com" class="text-emerald-400 hover:underline">help@manurrindia.com</a></li>
-            <li>Phone: <a href="tel:+918051575103" class="text-emerald-400 hover:underline">8051575103</a></li>
+            <li>Email: <a id="expert-company-email" href="mailto:help@manurrindia.com" class="text-emerald-400 hover:underline">help@manurrindia.com</a></li>
+            <li>Phone: <a id="expert-company-phone" href="tel:+918051575103" class="text-emerald-400 hover:underline">8051575103</a></li>
             <li>Website: <a href="https://expert.manurrindia.com" class="text-emerald-400 hover:underline">expert.manurrindia.com</a></li>
           </ul>
         </div>
@@ -801,14 +818,14 @@
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-2">Payment Method</label>
           <div class="space-y-2 text-sm">
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
+            <label id="payuMethodLabel" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
               <input type="radio" name="payMethod" value="PayU Online" checked class="text-emerald-600 focus:ring-emerald-500" />
               <div>
                 <p class="font-bold text-slate-900">Pay Online via PayU</p>
                 <p class="text-[11px] text-slate-500">UPI, Cards, Net Banking, Wallets • 🔒 Secure payments by PayU — PCI DSS compliant</p>
               </div>
             </label>
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
+            <label id="codMethodLabel" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer">
               <input type="radio" name="payMethod" value="Cash on Delivery (COD)" class="text-emerald-600 focus:ring-emerald-500" />
               <div>
                 <p class="font-bold text-slate-900">Cash on Delivery</p>
@@ -879,15 +896,15 @@
     </div>
   </div>
 
-  <!-- Admin (Authenticator code, admin only) -->
-  <div id="expert-admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Admin">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden fade-in max-h-[92vh] flex flex-col">
-      <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
-        <div>
-          <h3 class="text-xl font-extrabold text-slate-900">Admin</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Orders inbox — Expert requests only</p>
+  <!-- Admin Portal (Authenticator code / admin email session, admin only) -->
+  <div id="expert-admin-modal" class="hidden fixed inset-0 z-50 flex bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Admin Portal">
+    <div id="expert-admin-card" class="bg-white w-full shadow-2xl fade-in">
+      <div id="expert-admin-header" class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h3 class="text-xl font-extrabold text-slate-900">Admin Portal</h3>
+          <p class="text-xs text-slate-500 mt-0.5">MANURR EXPERT — expert.manurrindia.com only</p>
         </div>
-        <button type="button" onclick="closeExpertAdmin()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500" aria-label="Close admin">&times;</button>
+        <button type="button" onclick="closeExpertAdmin()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500 shrink-0" aria-label="Close admin">&times;</button>
       </div>
       <div id="expert-admin-login" class="p-6 text-center">
         <p class="text-sm text-slate-600 mb-4">Enter the 6-digit code from your Authenticator app.</p>
@@ -897,19 +914,172 @@
         <p id="expert-admin-status" class="hidden mt-4 text-xs font-medium"></p>
         <p class="mt-4 text-[11px] leading-relaxed text-slate-500">Email-code admin login on manurrindia.com remains available as recovery.</p>
       </div>
-      <div id="expert-admin-panel" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+      <div id="expert-admin-panel" class="hidden flex-col overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
           <span id="expert-admin-email" class="text-xs font-semibold text-slate-700 truncate"></span>
           <span class="flex gap-2 shrink-0">
-            <button type="button" onclick="loadExpertOrders()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">Refresh</button>
+            <button type="button" onclick="refreshExpertAdmin()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">Refresh</button>
             <button type="button" onclick="expertAdminLogout()" class="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50">Logout</button>
           </span>
         </div>
-        <div id="expert-admin-orders" class="p-5 space-y-3 overflow-y-auto text-sm"></div>
+        <div id="expert-admin-tabs" class="flex gap-1 px-3 sm:px-5 pt-3 border-b border-slate-200 bg-slate-50" role="tablist" aria-label="Admin sections">
+          <button type="button" id="expert-tab-btn-devices" onclick="switchExpertAdminTab('devices')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">1. Devices</button>
+          <button type="button" id="expert-tab-btn-orders" onclick="switchExpertAdminTab('orders')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">2. Orders / Requests</button>
+          <button type="button" id="expert-tab-btn-chat" onclick="switchExpertAdminTab('chat')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">3. Chat</button>
+          <button type="button" id="expert-tab-btn-payments" onclick="switchExpertAdminTab('payments')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">4. Payment Gateway</button>
+          <button type="button" id="expert-tab-btn-company" onclick="switchExpertAdminTab('company')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">5. Company &amp; Address</button>
+          <button type="button" id="expert-tab-btn-branding" onclick="switchExpertAdminTab('branding')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">6. Logo &amp; Branding</button>
+          <button type="button" id="expert-tab-btn-security" onclick="switchExpertAdminTab('security')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">7. Security</button>
+        </div>
+
+        <section id="expert-admin-page-devices" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Renewed Devices</h4>
+            <p class="text-xs text-slate-500 mt-1">Change price or stock here. Saving publishes on the server for every customer — website, COD and PayU all use these prices. Out-of-stock devices cannot be ordered.</p>
+          </div>
+          <div id="expert-admin-devices" class="space-y-3"></div>
+          <p id="expert-devices-status" class="hidden text-xs font-semibold"></p>
+          <button type="button" onclick="saveExpertDevices(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Devices</button>
+        </section>
+
+        <section id="expert-admin-page-orders" class="expert-admin-page hidden">
+          <div class="px-4 sm:px-6 pt-4">
+            <h4 class="text-base font-extrabold text-slate-900">Orders / Requests</h4>
+            <p class="text-xs text-slate-500 mt-1">Expert COD, PayU, repair and quote requests only. Scroll down for full customer details.</p>
+          </div>
+          <div id="expert-admin-orders" class="p-4 sm:p-6 space-y-3 text-sm"></div>
+        </section>
+
+        <section id="expert-admin-page-chat" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Customer Chat</h4>
+            <p class="text-xs text-slate-500 mt-1">Messages from the Chat button on this website. Your reply appears in the customer's chat on their phone/browser.</p>
+          </div>
+          <div id="expert-admin-chats" class="space-y-3"></div>
+        </section>
+
+        <section id="expert-admin-page-payments" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Payment Gateway</h4>
+            <p class="text-xs text-slate-500 mt-1">PayU keys stay safely in Cloudflare Secrets — never enter keys here. These switches are real: turning one off hides it at checkout and blocks it on the server.</p>
+          </div>
+          <div class="space-y-3 max-w-xl">
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 cursor-pointer">
+              <input id="expert-pay-payu" type="checkbox" class="mt-1 h-4 w-4 accent-emerald-600" />
+              <span><span class="block text-sm font-bold text-slate-900">Pay Online via PayU</span>
+              <span class="block text-xs text-slate-500 mt-0.5">UPI, cards, net banking, wallets. 🔒 Secure payments by PayU — PCI DSS compliant.</span></span>
+            </label>
+            <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 cursor-pointer">
+              <input id="expert-pay-cod" type="checkbox" class="mt-1 h-4 w-4 accent-emerald-600" />
+              <span><span class="block text-sm font-bold text-slate-900">Cash on Delivery (COD)</span>
+              <span class="block text-xs text-slate-500 mt-0.5">Customer pays when the device is delivered. Orders save in Orders / Requests.</span></span>
+            </label>
+            <p class="text-xs text-slate-500">Keep at least one payment method on.</p>
+            <p id="expert-payments-status" class="hidden text-xs font-semibold"></p>
+            <button type="button" onclick="saveExpertPayments(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Payment Settings</button>
+          </div>
+        </section>
+
+        <section id="expert-admin-page-company" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Company &amp; Address</h4>
+            <p class="text-xs text-slate-500 mt-1">Saved on the server and shown in the website footer/contact.</p>
+          </div>
+          <div class="space-y-3 max-w-xl">
+            <label class="block text-xs font-semibold text-slate-700">Legal company name
+              <input id="expert-company-legal-input" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+            <label class="block text-xs font-semibold text-slate-700">About
+              <textarea id="expert-company-about-input" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"></textarea></label>
+            <label class="block text-xs font-semibold text-slate-700">Address
+              <textarea id="expert-company-address-input" rows="3" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"></textarea></label>
+            <label class="block text-xs font-semibold text-slate-700">Support phone
+              <input id="expert-company-phone-input" type="tel" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+            <label class="block text-xs font-semibold text-slate-700">Support email
+              <input id="expert-company-email-input" type="email" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+            <p id="expert-company-status" class="hidden text-xs font-semibold"></p>
+            <button type="button" onclick="saveExpertCompany(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Company Details</button>
+          </div>
+        </section>
+
+        <section id="expert-admin-page-branding" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Logo &amp; Branding</h4>
+            <p class="text-xs text-slate-500 mt-1">Saved on the server for every customer. Upload a PNG/JPG/WebP logo (small file, under about 650 KB), or paste an https image link.</p>
+          </div>
+          <div class="space-y-4 max-w-xl">
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+              <p class="text-xs font-semibold text-slate-500 mb-2">Current logo / brand</p>
+              <div id="expert-branding-preview" class="min-h-[48px] flex items-center"></div>
+            </div>
+            <label class="block text-xs font-semibold text-slate-700">Brand name
+              <input id="expert-brand-name-input" type="text" maxlength="60" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+            <label class="block text-xs font-semibold text-slate-700">Upload logo image (PNG / JPG / WebP)
+              <input id="expert-logo-file" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleExpertLogoFile(event)" class="mt-1 w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white" /></label>
+            <label class="block text-xs font-semibold text-slate-700">Or logo image link (https)
+              <input id="expert-logo-url-input" type="url" placeholder="https://…" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+            <p id="expert-branding-status" class="hidden text-xs font-semibold"></p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveExpertBranding(this)" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Logo &amp; Branding</button>
+              <button type="button" onclick="resetExpertBranding(this)" class="px-4 py-3 rounded-xl border border-red-200 text-red-600 text-sm font-semibold disabled:opacity-60">Reset to MANURR EXPERT</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="expert-admin-page-security" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900">Security</h4>
+            <p class="text-xs text-slate-500 mt-1">There is no admin password. Admin access is your admin email code or Google Authenticator code.</p>
+          </div>
+          <div class="space-y-3 max-w-xl text-sm">
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1">
+              <p><span class="font-semibold">Signed in as:</span> <span id="expert-security-email">—</span></p>
+              <p class="text-xs text-slate-500">Keep that email account secure — anyone who can read its login codes can open this portal. Use Logout on a shared device.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <h5 class="text-sm font-extrabold text-slate-900">Google Authenticator</h5>
+                <span id="expert-totp-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600">Checking…</span>
+              </div>
+              <p id="expert-totp-status" class="text-xs text-slate-500">Checking Authenticator status…</p>
+              <p class="text-xs text-slate-500">To set up or reset: open <a class="font-bold text-emerald-700 underline" href="https://manurrindia.com" target="_blank" rel="noopener">manurrindia.com</a>, login with your admin email code, then Admin Portal → Security → Set up Authenticator. Never share or screenshot the QR/setup key.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
 
+  <!-- Customer chat (real server chat, replies in Admin Portal > Chat) -->
+  <button id="expert-chat-button" type="button" onclick="toggleExpertChat()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-2xl" aria-label="Chat with us">💬 Chat</button>
+  <div id="expert-chat-panel" class="hidden fixed bottom-[76px] right-3 left-3 sm:left-auto sm:w-[380px] z-40 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex-col" role="dialog" aria-label="Chat with MANURR EXPERT">
+    <div class="px-4 py-3 bg-slate-900 text-white flex items-start justify-between gap-3 shrink-0">
+      <div>
+        <p class="text-sm font-extrabold">Chat with us</p>
+        <p class="text-[11px] text-slate-300">We reply here. Please leave your name and mobile number.</p>
+      </div>
+      <button type="button" onclick="toggleExpertChat(false)" class="p-1.5 rounded-lg hover:bg-slate-700" aria-label="Close chat">&times;</button>
+    </div>
+    <div id="expert-chat-start" class="p-4 space-y-3 overflow-y-auto">
+      <label class="block text-xs font-semibold text-slate-700">Your name
+        <input id="expert-chat-name" type="text" autocomplete="name" placeholder="Your name" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+      <label class="block text-xs font-semibold text-slate-700">Mobile number
+        <input id="expert-chat-phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>
+      <label class="block text-xs font-semibold text-slate-700">Message
+        <textarea id="expert-chat-first-message" rows="3" maxlength="1000" placeholder="How can we help?" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"></textarea></label>
+      <p id="expert-chat-error" class="hidden text-xs font-semibold text-red-600"></p>
+      <button type="button" onclick="startExpertChat(this)" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Start Chat</button>
+    </div>
+    <div id="expert-chat-thread" class="hidden flex-col min-h-0 flex-1">
+      <div id="expert-chat-messages" class="flex-1 p-4 space-y-2 bg-slate-50 text-sm"></div>
+      <div class="p-3 border-t border-slate-200 shrink-0">
+        <p id="expert-chat-thread-error" class="hidden text-xs font-semibold text-red-600 mb-2"></p>
+        <div class="flex gap-2">
+          <input id="expert-chat-input" type="text" maxlength="1000" placeholder="Write a message…" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm" onkeydown="if(event.key==='Enter')sendExpertChatMessage()" />
+          <button type="button" onclick="sendExpertChatMessage()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     // ---------- Renewed Device Catalog ----------
     const PRODUCTS = [
@@ -1055,6 +1225,74 @@
       m7: 'expert-iphone-13', m8: 'expert-dell-latitude-5420' };
     const PAYU_API = 'https://mannurr-payu.manurressentials.workers.dev';
     const STORE_API = 'https://mannurr-store.manurressentials.workers.dev';
+    let expertConfig = null;
+    function applyExpertConfig(config) {
+      if (!config || typeof config !== 'object') return;
+      expertConfig = config;
+      const byPayuId = {};
+      Object.entries(PAYU_IDS).forEach(([localId, payuId]) => { byPayuId[payuId] = localId; });
+      Object.entries(config.devices || {}).forEach(([payuId, d]) => {
+        const product = PRODUCTS.find(x => x.id === byPayuId[payuId]);
+        if (!product || !d) return;
+        if (Number.isFinite(Number(d.price)) && Number(d.price) > 0) product.price = Number(d.price);
+        product.active = d.active !== false;
+      });
+      cart = cart.filter(item => {
+        const product = PRODUCTS.find(x => x.id === item.id);
+        return product && product.active !== false;
+      }).map(item => {
+        const product = PRODUCTS.find(x => x.id === item.id);
+        return { ...item, name: product.name, price: product.price, condition: product.condition, qty: 1 };
+      });
+      const branding = config.branding || {};
+      const brandName = String(branding.name || 'MANURR EXPERT').trim() || 'MANURR EXPERT';
+      const logoUrl = String(branding.logo_url || '').trim();
+      const headerName = document.getElementById('expert-brand-name');
+      const footerName = document.getElementById('expert-footer-brand-name');
+      if (logoUrl) {
+        if (headerName) headerName.innerHTML = '<img src="' + logoUrl.replace(/"/g, '&quot;') + '" alt="' + brandName.replace(/"/g, '&quot;') + '" class="h-10 w-auto max-w-[180px] object-contain" />';
+        if (footerName) footerName.innerHTML = '<img src="' + logoUrl.replace(/"/g, '&quot;') + '" alt="' + brandName.replace(/"/g, '&quot;') + '" class="h-10 w-auto max-w-[180px] object-contain bg-white rounded-lg px-2 py-1" />';
+      } else {
+        if (headerName) headerName.textContent = brandName;
+        if (footerName) footerName.textContent = brandName;
+      }
+      document.title = brandName + ' | Renewed Devices & Expert Gadget Repairs';
+      const company = config.company || {};
+      const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
+      setText('expert-company-legal', company.legal_name);
+      setText('expert-company-about', company.about);
+      setText('expert-company-address', company.address);
+      const emailEl = document.getElementById('expert-company-email');
+      if (emailEl && company.email) { emailEl.textContent = company.email; emailEl.href = 'mailto:' + company.email; }
+      const phoneEl = document.getElementById('expert-company-phone');
+      if (phoneEl && company.phone) {
+        phoneEl.textContent = company.phone;
+        phoneEl.href = 'tel:' + String(company.phone).replace(/[^+\d]/g, '');
+      }
+      const payments = config.payments || {};
+      const payuLabel = document.getElementById('payuMethodLabel');
+      const codLabel = document.getElementById('codMethodLabel');
+      if (payuLabel) payuLabel.classList.toggle('hidden', payments.payu_enabled === false);
+      if (codLabel) codLabel.classList.toggle('hidden', payments.cod_enabled === false);
+      const checked = document.querySelector('input[name="payMethod"]:checked');
+      if (checked && ((checked.value === 'PayU Online' && payments.payu_enabled === false) ||
+          (checked.value !== 'PayU Online' && payments.cod_enabled === false))) {
+        const next = document.querySelector('input[name="payMethod"][value="' +
+          (payments.payu_enabled === false ? 'Cash on Delivery (COD)' : 'PayU Online') + '"]');
+        if (next) next.checked = true;
+      }
+      renderProducts();
+      updateCartUI();
+      updateCheckoutButton();
+    }
+    async function loadExpertConfig() {
+      try {
+        const res = await fetch(STORE_API + '/expert-config');
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.config) applyExpertConfig(data.config);
+      } catch (e) { /* built-in catalogue remains as fallback */ }
+      return expertConfig;
+    }
 
     // ---------- State ----------
     let selectedCategory = 'All';
@@ -1112,13 +1350,13 @@
 
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map(p => {
-        const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         const condColor = p.condition === 'Superb' ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-white';
         return `
           <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
             <div class="relative h-44 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-6">
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${condColor} shadow-sm">${p.condition}</span>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-700 shadow-sm">${discount}% OFF</span>
+              ${p.active === false ? '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white shadow-sm">Out of Stock</span>' : (discount ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-700 shadow-sm">${discount}% OFF</span>` : '')}
               ${getDeviceSVG(p.type)}
             </div>
             <div class="p-5 flex-1 flex flex-col">
@@ -1133,7 +1371,7 @@
 
               <div class="mt-auto pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
                 <button type="button" onclick="openSpecModal('${p.id}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">View Specs</button>
-                <button type="button" onclick="addToCart('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm">Add to Cart</button>
+                ${p.active === false ? '<button type="button" disabled class="px-3 py-2 rounded-xl bg-slate-300 text-white text-xs font-bold cursor-not-allowed">Out of Stock</button>' : `<button type="button" onclick="addToCart('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm">Add to Cart</button>`}
               </div>
             </div>
           </article>
@@ -1215,7 +1453,7 @@
     window.openSpecModal = function(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
       document.getElementById('specModalCondition').textContent = p.condition + ' Condition';
       document.getElementById('specModalTitle').textContent = p.name;
       document.getElementById('specModalBrand').textContent = `${p.brand} • ${p.category}`;
@@ -1249,6 +1487,7 @@
     window.addToCart = function(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      if (p.active === false) { showToast(`${p.name} is out of stock`); return; }
       const existing = cart.find(item => item.id === id);
       if (existing) {
         showToast(`${p.name} is already in your cart — each renewed device is a single unit`);
@@ -2086,6 +2325,7 @@
       document.getElementById('expert-admin-login').classList.toggle('hidden', signedIn);
       document.getElementById('expert-admin-panel').classList.toggle('hidden', !signedIn);
       document.getElementById('expert-admin-panel').classList.toggle('flex', signedIn);
+      if (signedIn) switchExpertAdminTab(expertAdminTab || 'orders');
       if (signedIn) document.getElementById('expert-admin-email').textContent = expertAdminSession.email || 'Admin';
     }
     async function expertAdminTotpLogin() {
@@ -2129,7 +2369,6 @@
         if (input) input.value = '';
         setExpertAdminStatus('');
         updateExpertAdminView();
-        loadExpertOrders();
       } catch (err) {
         setExpertAdminStatus(err.message, true);
         input?.select();
@@ -2141,7 +2380,7 @@
       document.getElementById('expert-admin-modal').classList.remove('hidden');
       updateExpertAdminView();
       if (expertAdminSession?.token && expertAdminSession.is_admin) {
-        loadExpertOrders();
+        loadExpertConfig().then(() => switchExpertAdminTab(expertAdminTab || 'orders'));
       } else {
         document.getElementById('expert-admin-totp-code')?.focus();
       }
@@ -2164,6 +2403,252 @@
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
           });
         } catch (e) { /* session already cleared locally */ }
+      }
+    }
+    let expertAdminTab = 'orders';
+    let pendingExpertLogo = null;
+    function expertAdminHeaders() {
+      return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + expertAdminSession.token };
+    }
+    function setExpertAdminPageStatus(id, message, isError) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message || '';
+      el.className = message ? 'text-xs font-semibold ' + (isError ? 'text-red-600' : 'text-emerald-600') : 'hidden text-xs font-semibold';
+    }
+    function switchExpertAdminTab(tab) {
+      expertAdminTab = tab;
+      ['devices', 'orders', 'chat', 'payments', 'company', 'branding', 'security'].forEach(name => {
+        const page = document.getElementById('expert-admin-page-' + name);
+        if (page) page.classList.toggle('hidden', name !== tab);
+        const btn = document.getElementById('expert-tab-btn-' + name);
+        if (btn) btn.className = 'expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl ' +
+          (name === tab ? 'bg-white border-t border-x border-slate-200 text-slate-900' : 'text-slate-500 hover:text-slate-900');
+      });
+      if (tab === 'orders') loadExpertOrders();
+      if (tab === 'chat') loadExpertAdminChats();
+      if (tab === 'security') loadExpertTotpStatus();
+      if (['devices', 'payments', 'company', 'branding'].includes(tab)) renderExpertAdminSettings();
+    }
+    function refreshExpertAdmin() {
+      loadExpertConfig().then(() => switchExpertAdminTab(expertAdminTab));
+    }
+    function renderExpertAdminSettings() {
+      const config = expertConfig || { devices: {}, payments: {}, branding: {}, company: {} };
+      const devicesBox = document.getElementById('expert-admin-devices');
+      if (devicesBox) {
+        devicesBox.innerHTML = PRODUCTS.map(p => {
+          const payuId = PAYU_IDS[p.id];
+          const saved = (config.devices || {})[payuId] || {};
+          const price = Number.isFinite(Number(saved.price)) ? Number(saved.price) : p.price;
+          const active = saved.active !== false && p.active !== false;
+          return '<div class="p-4 rounded-2xl border border-slate-200 space-y-3">' +
+            '<div class="flex items-start justify-between gap-3"><div class="min-w-0">' +
+            '<p class="text-sm font-extrabold text-slate-900">' + escapeAdminHtml(p.name) + '</p>' +
+            '<p class="text-xs text-slate-500">' + escapeAdminHtml(p.brand + ' • ' + p.specs + ' • Battery ' + p.battery + ' • ' + p.warranty) + '</p></div>' +
+            '<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ' + (active ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600') + '">' + (active ? 'In Stock' : 'Out of Stock') + '</span></div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+            '<label class="block text-xs font-semibold text-slate-700">Price (₹)' +
+            '<input id="expert-device-price-' + p.id + '" type="number" min="1" max="500000" step="1" value="' + price + '" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></label>' +
+            '<label class="flex items-center gap-2 text-xs font-semibold text-slate-700 pt-6">' +
+            '<input id="expert-device-active-' + p.id + '" type="checkbox" ' + (active ? 'checked' : '') + ' class="h-4 w-4 accent-emerald-600" /> In stock</label>' +
+            '</div></div>';
+        }).join('');
+      }
+      const payu = document.getElementById('expert-pay-payu');
+      const cod = document.getElementById('expert-pay-cod');
+      if (payu) payu.checked = config.payments?.payu_enabled !== false;
+      if (cod) cod.checked = config.payments?.cod_enabled !== false;
+      const company = config.company || {};
+      const setValue = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ''; };
+      setValue('expert-company-legal-input', company.legal_name);
+      setValue('expert-company-about-input', company.about);
+      setValue('expert-company-address-input', company.address);
+      setValue('expert-company-phone-input', company.phone);
+      setValue('expert-company-email-input', company.email);
+      const branding = config.branding || {};
+      setValue('expert-brand-name-input', branding.name || 'MANURR EXPERT');
+      const logoInput = document.getElementById('expert-logo-url-input');
+      if (logoInput && pendingExpertLogo === null) {
+        logoInput.value = String(branding.logo_url || '').startsWith('data:') ? '' : (branding.logo_url || '');
+      }
+      const preview = document.getElementById('expert-branding-preview');
+      if (preview) {
+        const logo = pendingExpertLogo !== null ? pendingExpertLogo : (branding.logo_url || '');
+        preview.innerHTML = logo
+          ? '<img src="' + escapeAdminHtml(logo) + '" alt="Current logo" class="h-12 w-auto max-w-[220px] object-contain" />'
+          : '<span class="text-lg font-extrabold text-slate-900">' + escapeAdminHtml(branding.name || 'MANURR EXPERT') + '</span>';
+      }
+    }
+    async function saveExpertConfigSection(section, statusId, button) {
+      if (!expertAdminSession?.token) return;
+      if (button) button.disabled = true;
+      setExpertAdminPageStatus(statusId, 'Saving…');
+      try {
+        const res = await fetch(STORE_API + '/admin/expert-config', {
+          method: 'PUT', headers: expertAdminHeaders(), body: JSON.stringify(section),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.config) throw new Error(data.error || 'Could not save. Please try again.');
+        applyExpertConfig(data.config);
+        pendingExpertLogo = null;
+        renderExpertAdminSettings();
+        setExpertAdminPageStatus(statusId, 'Saved ✅ Live for every customer now.');
+      } catch (err) {
+        setExpertAdminPageStatus(statusId, err.message, true);
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+    function saveExpertDevices(button) {
+      const devices = {};
+      for (const p of PRODUCTS) {
+        const price = Number(document.getElementById('expert-device-price-' + p.id)?.value);
+        if (!Number.isInteger(price) || price < 1 || price > 500000) {
+          setExpertAdminPageStatus('expert-devices-status', 'Enter a correct whole-rupee price for ' + p.name + '.', true);
+          return;
+        }
+        devices[PAYU_IDS[p.id]] = { price, active: Boolean(document.getElementById('expert-device-active-' + p.id)?.checked) };
+      }
+      saveExpertConfigSection({ devices }, 'expert-devices-status', button);
+    }
+    function saveExpertPayments(button) {
+      const payu_enabled = Boolean(document.getElementById('expert-pay-payu')?.checked);
+      const cod_enabled = Boolean(document.getElementById('expert-pay-cod')?.checked);
+      if (!payu_enabled && !cod_enabled) {
+        setExpertAdminPageStatus('expert-payments-status', 'Keep at least one payment method on (PayU or COD).', true);
+        return;
+      }
+      saveExpertConfigSection({ payments: { payu_enabled, cod_enabled } }, 'expert-payments-status', button);
+    }
+    function saveExpertCompany(button) {
+      const value = id => document.getElementById(id)?.value.trim() || '';
+      saveExpertConfigSection({ company: {
+        legal_name: value('expert-company-legal-input'),
+        about: value('expert-company-about-input'),
+        address: value('expert-company-address-input'),
+        phone: value('expert-company-phone-input'),
+        email: value('expert-company-email-input'),
+      } }, 'expert-company-status', button);
+    }
+    function handleExpertLogoFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        setExpertAdminPageStatus('expert-branding-status', 'Choose a PNG, JPG or WebP logo.', true);
+        return;
+      }
+      if (file.size > 650 * 1024) {
+        setExpertAdminPageStatus('expert-branding-status', 'Logo is too big. Choose an image under about 650 KB.', true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingExpertLogo = String(reader.result || '');
+        renderExpertAdminSettings();
+        setExpertAdminPageStatus('expert-branding-status', 'Logo selected. Tap Save Logo & Branding to publish it.');
+      };
+      reader.onerror = () => setExpertAdminPageStatus('expert-branding-status', 'Could not read that image.', true);
+      reader.readAsDataURL(file);
+    }
+    function saveExpertBranding(button) {
+      const name = document.getElementById('expert-brand-name-input')?.value.trim() || '';
+      const logo_url = pendingExpertLogo !== null
+        ? pendingExpertLogo
+        : (document.getElementById('expert-logo-url-input')?.value.trim() || '');
+      saveExpertConfigSection({ branding: { name, logo_url } }, 'expert-branding-status', button);
+    }
+    function resetExpertBranding(button) {
+      pendingExpertLogo = '';
+      const nameInput = document.getElementById('expert-brand-name-input');
+      if (nameInput) nameInput.value = 'MANURR EXPERT';
+      const urlInput = document.getElementById('expert-logo-url-input');
+      if (urlInput) urlInput.value = '';
+      saveExpertConfigSection({ branding: { name: 'MANURR EXPERT', logo_url: '' } }, 'expert-branding-status', button);
+    }
+    async function loadExpertTotpStatus() {
+      const badge = document.getElementById('expert-totp-badge');
+      const text = document.getElementById('expert-totp-status');
+      const email = document.getElementById('expert-security-email');
+      if (email) email.textContent = expertAdminSession?.email || 'Admin';
+      if (!expertAdminSession?.token) return;
+      try {
+        const res = await fetch(AUTH_API + '/auth/totp-status', {
+          headers: { Authorization: 'Bearer ' + expertAdminSession.token },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || data.error || 'Could not check status.');
+        const enrolled = data.enrolled === true;
+        if (badge) {
+          badge.textContent = enrolled ? 'Set up ✅' : 'Not set up';
+          badge.className = 'px-2 py-0.5 rounded-full border text-[10px] font-bold ' +
+            (enrolled ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700');
+        }
+        if (text) text.textContent = enrolled
+          ? 'Google Authenticator is set up. You can login to this Admin Portal with the 6-digit app code.'
+          : 'Google Authenticator is not set up yet. Set it up on manurrindia.com Admin Portal > Security, then login here with the app code.';
+      } catch (err) {
+        if (badge) badge.textContent = 'Check failed';
+        if (text) text.textContent = err.message;
+      }
+    }
+    function expertChatBubble(message, mine) {
+      return '<div class="flex ' + (mine ? 'justify-end' : 'justify-start') + '">' +
+        '<div class="max-w-[85%] px-3 py-2 rounded-2xl ' + (mine ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-900') + '">' +
+        '<p class="whitespace-pre-wrap">' + escapeAdminHtml(message.message) + '</p>' +
+        '<p class="text-[10px] mt-1 ' + (mine ? 'text-emerald-100' : 'text-slate-400') + '">' +
+        escapeAdminHtml(message.created_at ? new Date(message.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '') +
+        '</p></div></div>';
+    }
+    async function loadExpertAdminChats() {
+      const box = document.getElementById('expert-admin-chats');
+      if (!box || !expertAdminSession?.token) return;
+      box.innerHTML = '<p class="text-xs text-slate-500">Loading chats…</p>';
+      try {
+        const res = await fetch(STORE_API + '/admin/expert-chats', {
+          headers: { Authorization: 'Bearer ' + expertAdminSession.token },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not load chats.');
+        const chats = Array.isArray(data.chats) ? data.chats : [];
+        if (!chats.length) {
+          box.innerHTML = '<p class="text-xs text-slate-500">No customer chats yet. When a customer taps Chat on the website, it will show here.</p>';
+          return;
+        }
+        box.innerHTML = chats.map(chat =>
+          '<div class="border border-slate-200 rounded-2xl p-4 space-y-3">' +
+          '<div class="flex items-start justify-between gap-3"><div class="min-w-0">' +
+          '<p class="text-sm font-extrabold text-slate-900">' + escapeAdminHtml(chat.customer?.name || 'Customer') + '</p>' +
+          '<p class="text-xs text-slate-500"><a class="font-semibold text-emerald-700" href="tel:' + escapeAdminHtml(chat.customer?.phone || '') + '">' + escapeAdminHtml(chat.customer?.phone || '') + '</a>' +
+          (chat.updated_at ? ' • ' + escapeAdminHtml(new Date(chat.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</p></div>' +
+          '<span class="shrink-0 text-[10px] font-bold text-slate-400">' + escapeAdminHtml(chat.id) + '</span></div>' +
+          '<div class="space-y-2 bg-slate-50 rounded-2xl p-3 text-sm">' +
+          (chat.messages || []).map(m => expertChatBubble(m, m.sender === 'admin')).join('') + '</div>' +
+          '<div class="flex gap-2"><input id="expert-chat-reply-' + escapeAdminHtml(chat.id) + '" type="text" maxlength="1000" placeholder="Write a reply…" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm" onkeydown="if(event.key===\'Enter\')replyExpertChat(\'' + escapeAdminHtml(chat.id) + '\')" />' +
+          '<button type="button" onclick="replyExpertChat(\'' + escapeAdminHtml(chat.id) + '\')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0">Reply</button></div>' +
+          '<p id="expert-chat-reply-status-' + escapeAdminHtml(chat.id) + '" class="hidden text-xs font-semibold"></p>' +
+          '</div>').join('');
+      } catch (err) {
+        box.innerHTML = '<p class="text-xs font-semibold text-red-600">' + escapeAdminHtml(err.message) + '</p>';
+      }
+    }
+    async function replyExpertChat(chatId) {
+      const input = document.getElementById('expert-chat-reply-' + chatId);
+      const message = input?.value.trim() || '';
+      if (!message) {
+        setExpertAdminPageStatus('expert-chat-reply-status-' + chatId, 'Write a reply first.', true);
+        input?.focus();
+        return;
+      }
+      try {
+        const res = await fetch(STORE_API + '/admin/expert-chats/' + encodeURIComponent(chatId) + '/reply', {
+          method: 'POST', headers: expertAdminHeaders(), body: JSON.stringify({ message }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Reply could not be sent.');
+        await loadExpertAdminChats();
+      } catch (err) {
+        setExpertAdminPageStatus('expert-chat-reply-status-' + chatId, err.message, true);
       }
     }
     async function loadExpertOrders() {
@@ -2254,6 +2739,108 @@
       if (e.target.id === 'expert-admin-modal') closeExpertAdmin();
     });
 
+    // ---------- Customer chat ----------
+    const EXPERT_CHAT_KEY = 'manurr_expert_chat_v1';
+    let expertChat = null;
+    let expertChatPollTimer = null;
+    try { expertChat = JSON.parse(localStorage.getItem(EXPERT_CHAT_KEY) || 'null'); } catch (e) { expertChat = null; }
+    function setExpertChatError(id, message) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message || '';
+      el.classList.toggle('hidden', !message);
+    }
+    function renderExpertChatMessages(messages) {
+      const box = document.getElementById('expert-chat-messages');
+      if (!box) return;
+      box.innerHTML = (messages || []).map(m => expertChatBubble(m, m.sender === 'customer')).join('') ||
+        '<p class="text-xs text-slate-500">No messages yet.</p>';
+      box.scrollTop = box.scrollHeight;
+    }
+    function updateExpertChatView() {
+      const hasChat = Boolean(expertChat?.id && expertChat?.token);
+      document.getElementById('expert-chat-start')?.classList.toggle('hidden', hasChat);
+      const thread = document.getElementById('expert-chat-thread');
+      if (thread) {
+        thread.classList.toggle('hidden', !hasChat);
+        thread.classList.toggle('flex', hasChat);
+      }
+    }
+    async function pollExpertChat() {
+      if (!expertChat?.id || !expertChat?.token) return;
+      try {
+        const res = await fetch(STORE_API + '/expert-chat/' + encodeURIComponent(expertChat.id) +
+          '?token=' + encodeURIComponent(expertChat.token));
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 404) {
+          expertChat = null;
+          localStorage.removeItem(EXPERT_CHAT_KEY);
+          updateExpertChatView();
+          return;
+        }
+        if (res.ok && data.chat) renderExpertChatMessages(data.chat.messages);
+      } catch (e) { /* next poll retries */ }
+    }
+    function toggleExpertChat(force) {
+      const panel = document.getElementById('expert-chat-panel');
+      if (!panel) return;
+      const open = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      panel.classList.toggle('flex', open);
+      if (expertChatPollTimer) { clearInterval(expertChatPollTimer); expertChatPollTimer = null; }
+      if (open) {
+        updateExpertChatView();
+        pollExpertChat();
+        expertChatPollTimer = setInterval(pollExpertChat, 5000);
+      }
+    }
+    async function startExpertChat(button) {
+      const name = document.getElementById('expert-chat-name')?.value.trim() || '';
+      const phone = document.getElementById('expert-chat-phone')?.value.trim() || '';
+      const message = document.getElementById('expert-chat-first-message')?.value.trim() || '';
+      if (!name) { setExpertChatError('expert-chat-error', 'Please enter your name.'); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { setExpertChatError('expert-chat-error', 'Enter a valid 10-digit mobile number.'); return; }
+      if (!message) { setExpertChatError('expert-chat-error', 'Please write a message.'); return; }
+      if (button) button.disabled = true;
+      setExpertChatError('expert-chat-error', '');
+      try {
+        const res = await fetch(STORE_API + '/expert-chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, message }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.chat) throw new Error(data.error || 'Chat could not be started. Please call us.');
+        expertChat = { id: data.chat.id, token: data.chat.token };
+        localStorage.setItem(EXPERT_CHAT_KEY, JSON.stringify(expertChat));
+        updateExpertChatView();
+        renderExpertChatMessages(data.chat.messages);
+      } catch (err) {
+        setExpertChatError('expert-chat-error', err.message);
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+    async function sendExpertChatMessage() {
+      const input = document.getElementById('expert-chat-input');
+      const message = input?.value.trim() || '';
+      if (!expertChat?.id || !message) return;
+      setExpertChatError('expert-chat-thread-error', '');
+      try {
+        const res = await fetch(STORE_API + '/expert-chat/' + encodeURIComponent(expertChat.id) + '/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: expertChat.token, message }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.chat) throw new Error(data.error || 'Message could not be sent.');
+        if (input) input.value = '';
+        renderExpertChatMessages(data.chat.messages);
+      } catch (err) {
+        setExpertChatError('expert-chat-thread-error', err.message);
+      }
+    }
+    function initExpertChat() {
+      updateExpertChatView();
+    }
     // ---------- Initialize ----------
     syncBrandOptions();
     syncModelOptions();
@@ -2265,6 +2852,8 @@
     handlePayuReturn();
     updateExpertAdminView();
     initCustomerAuth();
+    loadExpertConfig();
+    initExpertChat();
   </script>
 </body>
 </html>
