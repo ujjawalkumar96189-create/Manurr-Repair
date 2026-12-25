@@ -402,12 +402,13 @@
             </div>
 
             <div>
-              <label for="estModel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">3. Model</label>
+              <label for="estModel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">3. Model <span class="text-emerald-400">*</span></label>
               <select id="estModel" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 <option value="">Select model</option>
                 <option value="__other__">Other model</option>
               </select>
               <input id="estModelOther" type="text" aria-label="Type your model name" placeholder="Type your model name" class="hidden mt-2 w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="estModelError" role="alert" class="hidden mt-2 text-xs font-semibold text-red-300"></p>
             </div>
 
             <div>
@@ -1525,6 +1526,7 @@
       const other = document.getElementById('estModelOther');
       other.value = '';
       other.classList.add('hidden');
+      document.getElementById('estModelError')?.classList.add('hidden');
     }
     function getSelectedModel(fallback) {
       const value = document.getElementById('estModel').value;
@@ -1538,9 +1540,26 @@
       const showOther = document.getElementById('estModel').value === '__other__';
       other.classList.toggle('hidden', !showOther);
       if (showOther) other.focus();
+      if (getSelectedModel('')) document.getElementById('estModelError')?.classList.add('hidden');
       updateEstimate();
     });
-    document.getElementById('estModelOther').addEventListener('input', updateBookingSummary);
+    document.getElementById('estModelOther').addEventListener('input', () => {
+      if (getSelectedModel('')) document.getElementById('estModelError')?.classList.add('hidden');
+      updateBookingSummary();
+    });
+    function requireRepairModel() {
+      const model = getSelectedModel('');
+      if (model && !['not specified', 'model not specified', 'select model'].includes(model.toLowerCase())) return model;
+      const isOther = document.getElementById('estModel').value === '__other__';
+      const message = isOther ? 'Please type your model name.' : 'Please select your model first.';
+      const error = document.getElementById('estModelError');
+      if (error) { error.textContent = message; error.classList.remove('hidden'); }
+      showToast(message);
+      const target = isOther ? document.getElementById('estModelOther') : document.getElementById('estModel');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => target.focus({ preventScroll: true }), 350);
+      return '';
+    }
 
     document.querySelectorAll('.issue-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1560,7 +1579,8 @@
       const slot = document.getElementById('bookSlot').value;
       const device = document.getElementById('estDeviceType').value;
       const brand = document.getElementById('estBrand').value;
-      const model = getSelectedModel('not specified');
+      const model = requireRepairModel();
+      if (!model) return;
       const estimate = document.getElementById('estPriceOutput').textContent;
       if (!name || !city) { showToast('Please fill your name and city / pincode'); return; }
       if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
@@ -2170,23 +2190,61 @@
           box.innerHTML = '<p class="text-xs text-slate-500">No expert requests yet.</p>';
           return;
         }
+        const detailRow = (label, value) => value
+          ? '<div class="flex gap-2"><span class="w-24 shrink-0 text-xs font-semibold text-slate-500">' + label + '</span>' +
+            '<span class="text-sm text-slate-900 break-words">' + value + '</span></div>'
+          : '';
+        const parseRepair = (order) => {
+          const item = (order.items || []).find(i => i.repair || i.id === 'repair' || i.id === 'quote');
+          if (!item && !/^(Repair|Quote) \(Expert\)$/.test(order.method || '')) return null;
+          if (item?.repair) return item.repair;
+          // Older requests packed repair details into the item name; unpack them for display.
+          const m = String(item?.name || '').match(/^(?:Repair|Quote):\s+(.+?)\s+\(([^)]+)\)\s+—\s+(.+?)\s+—\s+Estimate\s+(.+?)\s+—\s+Slot:\s+(.+?)(?:\s+—\s+Notes:\s+([\s\S]*))?$/);
+          if (!m) return { device: '', brand: '', model: '', issue: item?.name || '', estimate: '', slot: '', notes: '' };
+          const brandModel = m[1].trim().split(/\s+/);
+          return { brand: brandModel.shift() || '', model: brandModel.join(' '), device: m[2], issue: m[3],
+            estimate: m[4], slot: m[5], notes: m[6] || '' };
+        };
         box.innerHTML = orders.map(order => {
-          const items = (order.items || []).map(i =>
-            escapeAdminHtml(i.name) + ' × ' + escapeAdminHtml(i.qty)).join(', ');
-          const when = order.created_at ? new Date(order.created_at).toLocaleString('en-IN') : '';
-          return '<div class="border border-slate-200 rounded-2xl p-4">' +
+          const c = order.customer || {};
+          const repair = parseRepair(order);
+          const when = order.created_at ? new Date(order.created_at).toLocaleString('en-IN',
+            { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+          const cityPin = [c.city, c.pincode && !(c.city || '').includes(c.pincode) ? c.pincode : ''].filter(Boolean).join(' — ');
+          const address = c.address && !c.address.startsWith('Repair pickup —') ? c.address : '';
+          const customerRows =
+            detailRow('Customer', escapeAdminHtml(c.name)) +
+            detailRow('Phone', c.phone ? '<a class="font-semibold text-emerald-700" href="tel:' + escapeAdminHtml(c.phone) + '">' + escapeAdminHtml(c.phone) + '</a>' : '') +
+            detailRow('Email', escapeAdminHtml(c.email)) +
+            detailRow('City / PIN', escapeAdminHtml(cityPin)) +
+            detailRow('Address', escapeAdminHtml([address, c.state].filter(Boolean).join(', ')));
+          let bodyRows;
+          if (repair) {
+            const model = !repair.model || repair.model.toLowerCase() === 'not specified'
+              ? 'Not specified (old request)' : repair.model;
+            bodyRows =
+              detailRow('Device', escapeAdminHtml(repair.device)) +
+              detailRow('Brand', escapeAdminHtml(repair.brand)) +
+              detailRow('Model', '<span class="font-semibold">' + escapeAdminHtml(model) + '</span>') +
+              detailRow('Issue', escapeAdminHtml(repair.issue)) +
+              detailRow('Estimate', repair.estimate ? '<span class="font-semibold text-emerald-700">' + escapeAdminHtml(repair.estimate) + '</span>' : '') +
+              detailRow('Slot', escapeAdminHtml(repair.slot)) +
+              detailRow('Notes', escapeAdminHtml(repair.notes));
+          } else {
+            const items = (order.items || []).map(i =>
+              escapeAdminHtml(i.name) + ' × ' + escapeAdminHtml(i.qty)).join('<br>');
+            bodyRows = detailRow('Items', items) +
+              detailRow('Total', order.total > 0 ? '<span class="font-bold">' + formatINR(order.total) + '</span>' : '');
+          }
+          return '<div class="border border-slate-200 rounded-2xl p-4 space-y-2">' +
             '<div class="flex items-center justify-between gap-3">' +
               '<span class="font-bold text-slate-900">' + escapeAdminHtml(order.id) + '</span>' +
-              '<span class="text-xs font-semibold text-emerald-700">' + escapeAdminHtml(order.status) + '</span>' +
+              '<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5">' + escapeAdminHtml(order.status) + '</span>' +
             '</div>' +
-            '<div class="text-xs text-slate-500 mt-1">' + escapeAdminHtml(order.method) + ' • ' + escapeAdminHtml(when) + '</div>' +
-            '<div class="text-sm mt-2">' + items + '</div>' +
-            '<div class="text-sm font-bold mt-1">' + formatINR(order.total) + '</div>' +
-            '<div class="text-xs text-slate-600 mt-2">' +
-              escapeAdminHtml(order.customer?.name) + ' • ' + escapeAdminHtml(order.customer?.phone) +
-              '<br>' + escapeAdminHtml(order.customer?.email) +
-              '<br>' + escapeAdminHtml([order.customer?.address, order.customer?.city, order.customer?.state, order.customer?.pincode].filter(Boolean).join(', ')) +
-            '</div></div>';
+            '<div class="text-xs text-slate-500">' + escapeAdminHtml(order.method) + (when ? ' • ' + escapeAdminHtml(when) : '') + '</div>' +
+            '<div class="space-y-1 pt-1">' + customerRows + '</div>' +
+            '<div class="space-y-1 border-t border-slate-100 pt-2">' + bodyRows + '</div>' +
+          '</div>';
         }).join('');
       } catch (err) {
         box.innerHTML = '<p class="text-xs text-red-600">' + escapeAdminHtml(err.message) + '</p>';
