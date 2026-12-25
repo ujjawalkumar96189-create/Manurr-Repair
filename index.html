@@ -351,8 +351,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
 </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
-
-  <!-- Top Announcement Bar -->
+  
   <div class="bg-slate-900 text-slate-100 text-xs sm:text-sm py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
       <div class="flex items-center gap-2">
@@ -365,12 +364,10 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </div>
-
-  <!-- Sticky Glassmorphic Navbar -->
+  
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
-        <!-- Logo -->
         <a href="#" id="expert-brand-link" class="flex items-center gap-2.5 shrink-0 group min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -382,16 +379,14 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <span class="block text-[10px] font-medium uppercase tracking-wider text-slate-500 -mt-0.5">MANURR INDIA PVT. LTD.</span>
           </div>
         </a>
-
-        <!-- Desktop Navigation -->
+        
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
           <a href="#store" class="hover:text-emerald-600 transition-colors">Buy Renewed</a>
           <a href="#repair" class="hover:text-emerald-600 transition-colors">Repair Services</a>
           <a href="#how-it-works" class="hover:text-emerald-600 transition-colors">How It Works</a>
           <a href="#contact" class="hover:text-emerald-600 transition-colors">Contact</a>
         </nav>
-
-        <!-- Search & Cart Actions -->
+        
         <div class="flex items-center gap-1.5 sm:gap-3 flex-1 md:flex-none justify-end">
           <div class="relative hidden sm:block w-full max-w-[220px] lg:max-w-[260px]">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -400,8 +395,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             </svg>
             <input id="navSearchInput" type="text" placeholder="Search iPhone, MacBook..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:bg-white transition-all" />
           </div>
-
-          <!-- Customer account -->
+          
           <div id="accountArea" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button id="loginBtn" type="button" onclick="openCustomerLogin()" class="px-2.5 sm:px-3 py-2 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs sm:text-sm font-bold transition-colors">Login</button>
             <span id="accountAvatar" class="hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold items-center justify-center" aria-hidden="true"></span>
@@ -409,7 +403,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <button id="adminAccessBtn" type="button" onclick="openExpertAdmin()" class="hidden px-2 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-bold transition-colors">Admin</button>
             <button id="logoutBtn" type="button" onclick="customerLogout()" aria-label="Logout" title="Logout" class="hidden px-2 sm:px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors"><span class="hidden sm:inline">Logout</span><svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg></button>
           </div>
-
           <button id="cartToggleBtn" type="button" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm" aria-label="Open Cart">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -417,8 +410,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <span class="hidden sm:inline">Cart</span>
             <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-emerald-500 text-white">0</span>
           </button>
-
-          <!-- Mobile Menu Button -->
+          
           <button id="mobileMenuBtn" type="button" class="md:hidden p-1.5 sm:p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -426,8 +418,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           </button>
         </div>
       </div>
-
-      <!-- Mobile Dropdown Menu -->
+      
       <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 space-y-3">
         <div class="relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -445,17 +436,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </header>
-
   <div id="payuReturnBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
     <div id="payuReturnInner" class="rounded-2xl border p-4 text-sm font-semibold"></div>
   </div>
-
   <main>
-    <!-- Hero Section -->
     <section class="expert-hero relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200">
       <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
-
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
@@ -463,16 +450,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               Renewed Devices & Doorstep Repair by MANURR INDIA PVT. LTD.
             </div>
-
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
               Renewed Devices.<br />
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Expert Repairs.</span>
             </h1>
-
             <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Save up to 57% on multi-point quality-checked smartphones, laptops, and tablets—or get your gadget repaired at your doorstep in serviceable areas, with quality parts confirmed before repair and warranty up to 12 months on renewed devices.
             </p>
-
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a href="#store" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -488,15 +472,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               </a>
             </div>
           </div>
-
-          <!-- Hero Showcase Card -->
+          
           <div class="lg:col-span-5">
             <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-4 sm:p-5 space-y-4 relative">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Instant Highlight</span>
                 <span class="text-xs font-medium text-slate-500">expert.manurrindia.com</span>
               </div>
-
               <div class="grid grid-cols-2 gap-3.5">
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-col justify-between">
                   <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
@@ -508,7 +490,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                   <p class="text-2xl font-extrabold text-slate-900">Multi-Point</p>
                   <p class="text-xs text-slate-500 mt-0.5">Quality Checks</p>
                 </div>
-
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-col justify-between">
                   <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -519,7 +500,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                   <p class="text-xs text-slate-500 mt-0.5">Warranty, as listed per device</p>
                 </div>
               </div>
-
               <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between gap-4">
                 <div>
                   <p class="text-xs text-emerald-400 font-semibold uppercase tracking-wide">Need urgent repair?</p>
@@ -532,8 +512,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             </div>
           </div>
         </div>
-
-        <!-- Trust Badges Row -->
+        
         <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -546,7 +525,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <p class="text-[11px] sm:text-xs text-slate-500">Quality checks before dispatch</p>
             </div>
           </div>
-
           <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -558,7 +536,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <p class="text-[11px] sm:text-xs text-slate-500">As listed on each device</p>
             </div>
           </div>
-
           <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -570,7 +547,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <p class="text-[11px] sm:text-xs text-slate-500">In serviceable areas, booked online</p>
             </div>
           </div>
-
           <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -586,8 +562,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         </div>
       </div>
     </section>
-
-    <!-- Refurbished & Used Gadgets Store -->
+    
     <section id="store" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -596,8 +571,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <p class="text-slate-600 mt-1.5 text-sm sm:text-base">Every device is quality-checked, sanitized, and backed by MANURR warranty as listed on the device.</p>
           <p class="text-xs text-slate-500 mt-1">Each renewed device is a single unit. Availability is confirmed before dispatch — if a paid device is unavailable, you get a full refund. Pay online via PayU or choose Cash on Delivery.</p>
         </div>
-
-        <!-- Condition Filter -->
+        
         <div class="flex items-center gap-2 bg-white border border-slate-200 p-1 rounded-xl self-start">
           <span class="text-xs font-semibold text-slate-500 pl-2 pr-1">Condition:</span>
           <button type="button" data-condition="All" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors">All</button>
@@ -605,8 +579,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <button type="button" data-condition="Good" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">Good</button>
         </div>
       </div>
-
-      <!-- Category Pills -->
+      
       <div class="flex flex-wrap items-center gap-2 mb-8">
         <button type="button" data-category="All" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all">All Devices</button>
         <button type="button" data-category="Smartphones" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 transition-all">Smartphones</button>
@@ -614,23 +587,18 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         <button type="button" data-category="Tablets" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 transition-all">Tablets</button>
         <button type="button" data-category="Audio & Watches" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 transition-all">Audio & Watches</button>
       </div>
-
-      <!-- Product Grid -->
+      
       <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5">
-        <!-- Populated by JavaScript -->
       </div>
-
       <div id="productScrollSentinel" aria-hidden="true" class="h-2"></div>
-
-      <!-- Empty State -->
+      
       <div id="emptyStoreState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mt-4">
         <p class="text-lg font-bold text-slate-800">No devices match your filter</p>
         <p class="text-sm text-slate-500 mt-1">Try clearing your search or selecting a different category.</p>
         <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Reset Filters</button>
       </div>
     </section>
-
-    <!-- Interactive Repair Price Estimator & Booking -->
+    
     <section id="repair" class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
       <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -639,9 +607,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Instant Repair Price Estimator</h2>
           <p class="text-slate-300 mt-2 text-sm sm:text-base">Get an estimated quote in seconds and request doorstep pickup in serviceable areas.</p>
         </div>
-
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Estimator Form -->
           <div class="lg:col-span-7 bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
@@ -667,7 +633,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                 </select>
               </div>
             </div>
-
             <div>
               <label for="estModel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">3. Model <span class="text-emerald-400">*</span></label>
               <select id="estModel" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -677,7 +642,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <input id="estModelOther" type="text" aria-label="Type your model name" placeholder="Type your model name" class="hidden mt-2 w-full rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <p id="estModelError" role="alert" class="hidden mt-2 text-xs font-semibold text-red-300"></p>
             </div>
-
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">4. Select Issue</label>
               <div id="issueButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -690,8 +654,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                 <button type="button" data-issue="Motherboard / Software" class="issue-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-600 bg-slate-900/60 text-slate-300 hover:border-slate-500 transition-all text-left col-span-2 sm:col-span-3">Motherboard / Software Diagnostics</button>
               </div>
             </div>
-
-            <!-- Live Estimate Summary -->
+            
             <div class="rounded-2xl bg-slate-950/70 border border-slate-700 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Estimated Repair Cost</p>
@@ -705,12 +668,10 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               </span>
             </div>
           </div>
-
-          <!-- Booking Form -->
+          
           <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
             <h3 class="text-xl font-extrabold text-slate-900">Book Repair / Request Pickup</h3>
             <p class="text-sm text-slate-500 mt-1">No advance payment required. Send your request here — our team will call you to confirm pickup. Pay only after successful repair.</p>
-
             <form id="repairBookingForm" class="mt-6 space-y-4">
               <div id="bookSavedAddressWrap" class="hidden">
                 <label for="bookSavedAddressSelect" class="block text-xs font-semibold text-slate-700 mb-1">Saved address</label>
@@ -739,16 +700,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                   </select>
                 </div>
               </div>
-
               <button id="repairSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all disabled:opacity-60">
                 Send Pickup Request
               </button>
-
               <button id="quoteEstimateBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
                 Request Quote
               </button>
             </form>
-
             <div id="bookRepairSummary" aria-live="polite" class="hidden mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3">
                 <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Your repair</p>
                 <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
@@ -759,8 +717,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
                   <div class="col-span-2"><dt class="text-xs text-slate-500">Estimated cost</dt><dd id="bookSummaryEstimate" class="font-extrabold text-emerald-700">₹4,336 – ₹10,835</dd></div>
                 </dl>
               </div>
-
-            <!-- Booking Confirmation Message -->
+            
             <div id="bookingConfirmation" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
               <div class="flex items-center gap-2 font-bold text-sm">
                 <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -772,35 +729,30 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         </div>
       </div>
     </section>
-
-    <!-- How It Works -->
+    
     <section id="how-it-works" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Simple & Transparent</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">How MANURR EXPERT Works</h2>
       </div>
-
       <div class="grid md:grid-cols-3 gap-6 mb-16">
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">01</span>
           <h3 class="text-lg font-bold text-slate-900">Choose Device or Issue</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Browse quality-checked renewed devices or select your gadget issue using our instant repair price estimator.</p>
         </div>
-
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">02</span>
           <h3 class="text-lg font-bold text-slate-900">Doorstep Pickup / Delivery</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Doorstep pickup and delivery in serviceable areas, confirmed by our team before dispatch or pickup.</p>
         </div>
-
         <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm relative">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold text-sm mb-4">03</span>
           <h3 class="text-lg font-bold text-slate-900">Enjoy With Warranty</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Pay online via PayU or Cash on Delivery for devices, pay after repair for services, and stay covered by warranty up to 12 months as listed on your device.</p>
         </div>
       </div>
-
-      <!-- Why MANURR EXPERT -->
+      
       <div class="grid md:grid-cols-3 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <p class="text-sm font-extrabold text-slate-900 mb-2">Quality Checks Before Dispatch</p>
@@ -816,8 +768,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         </div>
       </div>
     </section>
-
-    <!-- Policies -->
+    
     <section id="policies" class="py-14 sm:py-16 bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Policies</span>
@@ -863,8 +814,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
+  
   <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -881,7 +831,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             A brand of <strong id="expert-company-legal">MANURR INDIA PVT. LTD.</strong> — <span id="expert-company-about">quality-checked renewed devices and expert doorstep gadget repairs.</span><br /><span id="expert-company-address" class="block mt-2">Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201</span>
           </p>
         </div>
-
         <div>
           <h4 class="text-sm font-bold text-white mb-3">Quick Links</h4>
           <ul class="space-y-2 text-xs text-slate-400">
@@ -897,7 +846,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <li id="expert-admin-link-wrap"><button type="button" onclick="openExpertAdmin()" class="hover:text-emerald-400 transition-colors">Admin</button></li>
           </ul>
         </div>
-
         <div>
           <h4 class="text-sm font-bold text-white mb-3">Customer Support</h4>
           <ul class="space-y-2 text-xs text-slate-400">
@@ -906,7 +854,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <li>Website: <a href="https://expert.manurrindia.com" class="text-emerald-400 hover:underline">expert.manurrindia.com</a></li>
           </ul>
         </div>
-
         <div>
           <h4 class="text-sm font-bold text-white mb-3">Payment</h4>
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300">
@@ -919,15 +866,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           </div>
         </div>
       </div>
-
       <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p>© 2026 MANURR INDIA PVT. LTD. All rights reserved.</p>
         <p>MANURR EXPERT • expert.manurrindia.com</p>
       </div>
     </div>
   </footer>
-
-  <!-- Device Specification Modal -->
+  
   <div id="specModal" role="dialog" aria-modal="true" aria-label="Device specifications" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden fade-in">
       <div id="specModalHeader" class="p-6 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
@@ -946,7 +891,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <span id="specModalMrp" class="text-sm text-slate-400 line-through">₹0</span>
           <span id="specModalDiscount" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">0% OFF</span>
         </div>
-
         <div class="grid grid-cols-2 gap-3 text-xs">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <p class="text-slate-500">Specs</p>
@@ -965,15 +909,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <p id="specModalBox" class="font-bold text-slate-900 mt-0.5">Device, Cable, Bill</p>
           </div>
         </div>
-
         <button id="specModalAddBtn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors shadow-lg shadow-emerald-600/20">
           Add to Cart
         </button>
       </div>
     </div>
   </div>
-
-  <!-- Slide-out Shopping Cart Drawer -->
+  
   <div id="cartDrawer" class="hidden fixed inset-0 z-50">
     <div id="cartBackdrop" class="drawer-backdrop absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
@@ -986,11 +928,8 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
-
       <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-4">
-        <!-- Populated by JS -->
       </div>
-
       <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
         <div class="flex items-center justify-between text-sm">
           <span class="text-slate-600">Subtotal</span>
@@ -1003,8 +942,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </div>
-
-  <!-- Checkout Modal -->
+  
   <div id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between">
@@ -1013,20 +951,16 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
-
       <form id="checkoutForm" class="p-6 space-y-4">
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-sm">
           <span class="font-medium text-emerald-900">Order Total</span>
           <span id="checkoutTotalDisplay" class="font-extrabold text-emerald-700 text-lg">₹0</span>
         </div>
-
         <p id="checkoutLoginTip" class="text-xs text-slate-500">Login for faster checkout — <button type="button" onclick="openCustomerLogin()" class="font-bold text-emerald-700 hover:underline">Login</button> to use your saved address.</p>
-
         <div id="checkoutSavedAddressWrap" class="hidden">
           <label for="checkoutSavedAddressSelect" class="block text-xs font-semibold text-slate-700 mb-1">Saved address</label>
           <select id="checkoutSavedAddressSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
         </div>
-
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label for="checkoutName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
@@ -1037,7 +971,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <input id="checkoutPhone" name="phone" autocomplete="tel" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number" placeholder="10-digit number" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
         </div>
-
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label for="checkoutEmail" class="block text-xs font-semibold text-slate-700 mb-1">Email (for PayU payment)</label>
@@ -1048,12 +981,10 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <input id="checkoutState" name="state" autocomplete="address-level1" type="text" placeholder="State" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
         </div>
-
         <div>
           <label for="checkoutAddress" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address</label>
           <textarea id="checkoutAddress" name="address" autocomplete="street-address" rows="2" required placeholder="House/Flat No., Street, Landmark" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="checkoutCity" class="block text-xs font-semibold text-slate-700 mb-1">City</label>
@@ -1064,7 +995,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <input id="checkoutPin" name="pin" autocomplete="postal-code" type="text" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" title="Enter a 6-digit PIN code" placeholder="6-digit PIN" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-2">Payment Method</label>
           <div class="space-y-2 text-sm">
@@ -1086,12 +1016,10 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <p class="text-[11px] text-slate-500 mt-2">Availability is confirmed before dispatch — if a paid device is unavailable, you get a full refund.</p>
           <p id="checkoutError" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
         </div>
-
         <button id="checkoutSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all">
           Pay with PayU
         </button>
       </form>
-
       <div id="orderConfirmedView" class="hidden p-8 text-center space-y-4">
         <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
@@ -1103,14 +1031,11 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </div>
-
-  <!-- Toast Notification -->
+  
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
     Added to cart
   </div>
 
-
-  <!-- Customer login (email code, same account as manurrindia.com) -->
   <div id="customerLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="customerLoginTitle">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden fade-in">
       <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
@@ -1145,8 +1070,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </div>
-
-  <!-- Admin Portal (Authenticator code / admin email session, admin only) -->
+  
   <div id="expert-admin-modal" class="hidden fixed inset-0 z-50 flex bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Admin Portal">
     <div id="expert-admin-card" class="bg-white w-full shadow-2xl fade-in">
       <div id="expert-admin-header" class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
@@ -1181,7 +1105,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <button type="button" id="expert-tab-btn-branding" onclick="switchExpertAdminTab('branding')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">6. Logo &amp; Branding</button>
           <button type="button" id="expert-tab-btn-security" onclick="switchExpertAdminTab('security')" class="expert-admin-tab px-3 py-2.5 text-xs font-semibold rounded-t-xl">7. Security</button>
         </div>
-
         <section id="expert-admin-page-devices" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Renewed Devices</h4>
@@ -1191,7 +1114,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           <p id="expert-devices-status" class="hidden text-xs font-semibold"></p>
           <button type="button" onclick="saveExpertDevices(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Devices</button>
         </section>
-
         <section id="expert-admin-page-orders" class="expert-admin-page hidden">
           <div class="px-4 sm:px-6 pt-4">
             <h4 class="text-base font-extrabold text-slate-900">Orders / Requests</h4>
@@ -1199,7 +1121,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           </div>
           <div id="expert-admin-orders" class="p-4 sm:p-6 space-y-3 text-sm"></div>
         </section>
-
         <section id="expert-admin-page-chat" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Customer Chat</h4>
@@ -1207,7 +1128,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
           </div>
           <div id="expert-admin-chats" class="space-y-3"></div>
         </section>
-
         <section id="expert-admin-page-payments" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Payment Gateway</h4>
@@ -1229,7 +1149,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <button type="button" onclick="saveExpertPayments(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Payment Settings</button>
           </div>
         </section>
-
         <section id="expert-admin-page-company" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Company &amp; Address</h4>
@@ -1250,7 +1169,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             <button type="button" onclick="saveExpertCompany(this)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold disabled:opacity-60">Save Company Details</button>
           </div>
         </section>
-
         <section id="expert-admin-page-branding" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Logo &amp; Branding</h4>
@@ -1274,7 +1192,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
             </div>
           </div>
         </section>
-
         <section id="expert-admin-page-security" class="expert-admin-page hidden p-4 sm:p-6 space-y-4">
           <div>
             <h4 class="text-base font-extrabold text-slate-900">Security</h4>
@@ -1298,8 +1215,7 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       </div>
     </div>
   </div>
-
-  <!-- Customer chat (real server chat, replies in Admin Portal > Chat) -->
+  
   <button id="expert-chat-button" type="button" onclick="toggleExpertChat()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-2xl" aria-label="Chat with us">💬 Chat</button>
   <div id="expert-chat-panel" class="hidden fixed bottom-[76px] right-3 left-3 sm:left-auto sm:w-[380px] z-40 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex-col" role="dialog" aria-label="Chat with MANURR EXPERT">
     <div class="px-4 py-3 bg-slate-900 text-white flex items-start justify-between gap-3 shrink-0">
@@ -1636,7 +1552,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         box: 'To be confirmed', gradient: 'from-zinc-700 to-slate-500', type: 'phone'
       }
     ];
-
     // SVG Device Illustrations
     function getDeviceSVG(type) {
       if (type === 'laptop') {
@@ -1650,7 +1565,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       }
       return `<svg class="w-16 h-16 text-white/90 drop-shadow-md" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path stroke-linecap="round" d="M10 5h4"/><circle cx="12" cy="19" r="0.8" fill="currentColor"/></svg>`;
     }
-
     const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
     const PAYU_IDS = { m1: 'expert-iphone-15-pro', m2: 'expert-galaxy-s24-ultra', m3: 'expert-macbook-air-m2',
       m4: 'expert-oneplus-12', m5: 'expert-ipad-air-m1', m6: 'expert-apple-watch-series-9',
@@ -1725,7 +1639,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       } catch (e) { /* built-in catalogue remains as fallback */ }
       return expertConfig;
     }
-
     // ---------- State ----------
     let selectedCategory = 'All';
     let selectedCondition = 'All';
@@ -1751,7 +1664,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     }
     let cart = loadCart();
     let selectedIssue = 'Screen Replacement';
-
     // ---------- Toast ----------
     let toastTimer;
     function showToast(msg) {
@@ -1763,13 +1675,11 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         toast.classList.add('opacity-0', 'pointer-events-none');
       }, 2200);
     }
-
     // ---------- Store Rendering ----------
     function renderProducts(resetVisible = true) {
       const grid = document.getElementById('productGrid');
       const empty = document.getElementById('emptyStoreState');
       if (resetVisible) visibleProductCount = PRODUCT_BATCH_SIZE;
-
       const filtered = PRODUCTS.filter(p => {
         const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
         const matchCond = selectedCondition === 'All' || p.condition === selectedCondition;
@@ -1777,14 +1687,12 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         const matchSearch = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q);
         return matchCat && matchCond && matchSearch;
       });
-
       currentFilteredProducts = filtered;
       if (!filtered.length) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
         return;
       }
-
       empty.classList.add('hidden');
       grid.innerHTML = filtered.slice(0, visibleProductCount).map(p => {
         const discount = p.price > 0 && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
@@ -1800,12 +1708,10 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
               <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${p.brand} • ${p.category}</p>
               <h3 class="text-base font-extrabold text-slate-900 mt-0.5">${p.name}</h3>
               <p class="text-xs text-slate-500 mt-1">${p.specs}</p>
-
               <div class="mt-4 mb-5 flex items-baseline gap-2">
                 <span class="text-xl font-extrabold text-slate-900">${p.price > 0 ? formatINR(p.price) : 'Price on request'}</span>
                 ${p.mrp > p.price && p.price > 0 ? `<span class="text-xs text-slate-400 line-through">${formatINR(p.mrp)}</span>` : ''}
               </div>
-
               <div class="mt-auto pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
                 <button type="button" onclick="openSpecModal('${p.id}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">View Specs</button>
                 ${p.active === false ? '<button type="button" disabled class="px-3 py-2 rounded-xl bg-slate-300 text-white text-xs font-bold cursor-not-allowed">Out of Stock</button>' : `<button type="button" onclick="addToCart('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm">Add to Cart</button>`}
@@ -1815,7 +1721,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         `;
       }).join('');
     }
-
     // Infinite scroll: show 6 first, reveal next 6 as the sentinel nears view.
     (function initProductInfiniteScroll() {
       const sentinel = document.getElementById('productScrollSentinel');
@@ -1835,7 +1740,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         }, { passive: true });
       }
     })();
-
     // Category & Condition buttons
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1847,7 +1751,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         renderProducts();
       });
     });
-
     document.querySelectorAll('.cond-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedCondition = btn.dataset.condition;
@@ -1858,7 +1761,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         renderProducts();
       });
     });
-
     ['navSearchInput', 'mobileSearchInput'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
@@ -1875,7 +1777,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         });
       }
     });
-
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       selectedCategory = 'All';
       selectedCondition = 'All';
@@ -1895,7 +1796,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       renderProducts();
       document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
     });
-
     // Mobile menu toggle
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       document.getElementById('mobileMenu').classList.toggle('hidden');
@@ -1905,7 +1805,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         document.getElementById('mobileMenu').classList.add('hidden');
       });
     });
-
     // ---------- Spec Modal ----------
     window.openSpecModal = function(id) {
       const p = PRODUCTS.find(x => x.id === id);
@@ -1930,20 +1829,17 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       };
       document.getElementById('specModal').classList.remove('hidden');
     };
-
     document.getElementById('closeSpecModal').addEventListener('click', () => {
       document.getElementById('specModal').classList.add('hidden');
     });
     document.getElementById('specModal').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
     });
-
     // ---------- Shopping Cart ----------
     function saveCart() {
       localStorage.setItem('manurr_cart', JSON.stringify(cart));
       updateCartUI();
     }
-
     window.addToCart = function(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
@@ -1957,7 +1853,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       saveCart();
       showToast(`${p.name} added to cart`);
     };
-
     window.updateQty = function(id, delta) {
       const item = cart.find(x => x.id === id);
       if (!item) return;
@@ -1968,23 +1863,19 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       cart = cart.filter(x => x.id !== id);
       saveCart();
     };
-
     function updateCartUI() {
       const count = cart.reduce((sum, i) => sum + i.qty, 0);
       const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
       document.getElementById('cartCountBadge').textContent = count;
       document.getElementById('cartDrawerSubtitle').textContent = `${count} item${count === 1 ? '' : 's'}`;
       document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
       document.getElementById('checkoutTotalDisplay').textContent = formatINR(subtotal);
       document.getElementById('openCheckoutBtn').disabled = cart.length === 0;
-
       const list = document.getElementById('cartItemsList');
       if (!cart.length) {
         list.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your cart is empty.<br/>Browse renewed devices to get started.</div>`;
         return;
       }
-
       list.innerHTML = cart.map(item => `
         <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
           <div>
@@ -1998,17 +1889,14 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         </div>
       `).join('');
     }
-
     const cartDrawer = document.getElementById('cartDrawer');
     document.getElementById('cartToggleBtn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
     document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
     document.getElementById('cartBackdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
-
     // Checkout Modal
     const checkoutModal = document.getElementById('checkoutModal');
     const checkoutForm = document.getElementById('checkoutForm');
     const orderConfirmedView = document.getElementById('orderConfirmedView');
-
     document.getElementById('openCheckoutBtn').addEventListener('click', () => {
       if (!cart.length) { showToast('Your cart is empty'); return; }
       cartDrawer.classList.add('hidden');
@@ -2018,7 +1906,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       updateCheckoutLoginTip();
       applySavedAddressToCheckout(false);
     });
-
     document.getElementById('closeCheckoutBtn').addEventListener('click', () => checkoutModal.classList.add('hidden'));
     checkoutModal.addEventListener('click', (e) => {
       if (e.target === checkoutModal) checkoutModal.classList.add('hidden');
@@ -2029,7 +1916,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       document.getElementById('specModal').classList.add('hidden');
       cartDrawer.classList.add('hidden');
     });
-
     function updateCheckoutButton() {
       const method = (checkoutForm.querySelector('input[name="payMethod"]:checked') || {}).value || '';
       document.getElementById('checkoutSubmitBtn').textContent =
@@ -2037,7 +1923,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     }
     checkoutForm.querySelectorAll('input[name="payMethod"]').forEach(r =>
       r.addEventListener('change', updateCheckoutButton));
-
     checkoutForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errorBox = document.getElementById('checkoutError');
@@ -2058,7 +1943,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       const items = cart.map(item => PRODUCTS.find(p => p.id === item.id)).filter(Boolean);
       if (!items.length) { showToast('Your cart is empty'); return; }
       const total = items.reduce((sum, p) => sum + p.price, 0);
-
       if (payMethod === 'PayU Online') {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email for PayU payment'); return; }
         if (!state) { showToast('Please enter your state'); return; }
@@ -2091,7 +1975,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         }
         return;
       }
-
       const btn = document.getElementById('checkoutSubmitBtn');
       btn.disabled = true; btn.textContent = 'Placing order…';
       try {
@@ -2118,11 +2001,9 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         btn.disabled = false; updateCheckoutButton();
       }
     });
-
     document.getElementById('doneOrderBtn').addEventListener('click', () => {
       checkoutModal.classList.add('hidden');
     });
-
     // ---------- Interactive Repair Estimator ----------
     const BASE_PRICES = {
       'Screen Replacement': [2990, 6990],
@@ -2133,22 +2014,18 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       'Speaker / Mic': [790, 1890],
       'Motherboard / Software': [1990, 5990]
     };
-
     function updateEstimate() {
       const device = document.getElementById('estDeviceType').value;
       const brand = document.getElementById('estBrand').value;
       let [min, max] = BASE_PRICES[selectedIssue] || [1490, 3490];
-
       if (brand === 'Apple') { min = Math.round(min * 1.45); max = Math.round(max * 1.55); }
       if (device === 'Laptop') { min = Math.round(min * 1.4); max = Math.round(max * 1.6); }
       if (device === 'Tablet') { min = Math.round(min * 1.2); max = Math.round(max * 1.3); }
-
       document.getElementById('estPriceOutput').textContent = `${formatINR(min)} – ${formatINR(max)}`;
       const time = selectedIssue === 'Motherboard / Software' || selectedIssue === 'Water Damage' ? '24–48 Hours' : 'Same Day (2–4 hrs)';
       document.getElementById('estMetaOutput').textContent = `Turnaround: ${time} • 6-Month Repair Warranty`;
       updateBookingSummary();
     }
-
     function updateBookingSummary() {
       const brandSelect = document.getElementById('estBrand');
       document.getElementById('bookSummaryDevice').textContent = document.getElementById('estDeviceType').value;
@@ -2157,7 +2034,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       document.getElementById('bookSummaryIssue').textContent = selectedIssue;
       document.getElementById('bookSummaryEstimate').textContent = document.getElementById('estPriceOutput').textContent;
     }
-
     // "Your repair" summary stays hidden until a Book a Repair / Repair entry is tapped.
     function revealBookingSummary() {
       document.getElementById('bookRepairSummary').classList.remove('hidden');
@@ -2166,7 +2042,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     document.querySelectorAll('a[href="#repair"]').forEach(function (link) {
       link.addEventListener('click', revealBookingSummary);
     });
-
     const BRANDS_BY_DEVICE = {
       'Smartphone': ['Apple', 'Samsung', 'OnePlus', 'Xiaomi', 'Google'],
       'Laptop': ['Apple', 'Dell', 'HP', 'Lenovo', 'Samsung'],
@@ -2259,7 +2134,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       setTimeout(() => target.focus({ preventScroll: true }), 350);
       return '';
     }
-
     document.querySelectorAll('.issue-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedIssue = btn.dataset.issue;
@@ -2270,7 +2144,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         updateEstimate();
       });
     });
-
     async function submitRepairRequest(type) {
       const name = document.getElementById('bookName').value.trim();
       const phone = document.getElementById('bookPhone').value.trim();
@@ -2313,16 +2186,13 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         pickupBtn.textContent = pickupLabel;
       }
     }
-
     document.getElementById('repairBookingForm').addEventListener('submit', (e) => {
       e.preventDefault();
       submitRepairRequest('repair');
     });
-
     document.getElementById('quoteEstimateBtn').addEventListener('click', () => {
       submitRepairRequest('quote');
     });
-
     // ---------- PayU return ----------
     async function handlePayuReturn() {
       const params = new URLSearchParams(window.location.search);
@@ -2353,7 +2223,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
       history.replaceState(null, '', window.location.pathname);
       banner.scrollIntoView({ behavior: 'smooth' });
     }
-
 
     // ---------- Tappable policies (accordion) ----------
     const POLICY_IDS = ['terms', 'privacy', 'refunds', 'shipping', 'warranty', 'contact-details'];
@@ -2413,8 +2282,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     }
     window.addEventListener('hashchange', () => openPolicyFromHash(true));
 
-
-
     // ---------- Customer login: email code (same account as manurrindia.com) ----------
     const CUSTOMER_AUTH_API = 'https://mannurr-auth.manurressentials.workers.dev';
     const CUSTOMER_SESSION_KEY = 'manurr_essentials_customer_session_v1';
@@ -2427,7 +2294,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         customerSession = { email: saved.email, token: saved.token, expires_at: saved.expires_at, is_admin: saved.is_admin === true };
       }
     } catch (e) { customerSession = null; }
-
     function customerAuthHeaders() {
       return customerSession?.token ? { Authorization: 'Bearer ' + customerSession.token } : {};
     }
@@ -2763,13 +2629,11 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
         updateAccountUI();
       }
     }
-
     // ---------- Admin: Authenticator (TOTP) code (admin only) ----------
     const AUTH_API = 'https://mannurr-auth.manurressentials.workers.dev';
     const EXPERT_ADMIN_SESSION_KEY = 'manurr_expert_admin_session_v1';
     let expertAdminSession = null;
     try { expertAdminSession = JSON.parse(localStorage.getItem(EXPERT_ADMIN_SESSION_KEY) || 'null'); } catch (e) { expertAdminSession = null; }
-
     function escapeAdminHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -3200,7 +3064,6 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     document.getElementById('expert-admin-modal').addEventListener('click', e => {
       if (e.target.id === 'expert-admin-modal') closeExpertAdmin();
     });
-
     // ---------- Customer chat ----------
     const EXPERT_CHAT_KEY = 'manurr_expert_chat_v1';
     let expertChat = null;
