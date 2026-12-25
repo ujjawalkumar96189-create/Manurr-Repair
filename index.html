@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="expert-site-version" content="2026-12-26-compact-page-v9" />
+  <meta name="expert-site-version" content="2026-12-26-readable-glass-v10" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -400,6 +400,72 @@ section#policies .policy-panel p { padding:0 .85rem .85rem !important; }
 footer#contact > div { padding-top:1.6rem !important; padding-bottom:1.6rem !important; }
 footer#contact .grid { gap:1.1rem !important; }
 }
+/* Readability correction: keep invisible glass, raise contrast everywhere */
+.bg-white, .bg-slate-50, .bg-slate-100, article, .rounded-3xl, .rounded-2xl, section.py-14 {
+background-color: rgba(255,255,255,.66) !important;
+background-image: linear-gradient(135deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.52) 48%, rgba(255,255,255,.68) 100%) !important;
+}
+.glass-nav, .expert-hero { background-color: rgba(255,255,255,.52) !important; background-image: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.42) 55%, rgba(255,255,255,.62)) !important; }
+#productGrid article { background-color: rgba(255,255,255,.70) !important; }
+#productGrid article > div:first-child { background: rgba(255,255,255,.46) !important; }
+#productGrid article::after { background: linear-gradient(118deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.05) 32%, transparent 52%, rgba(255,255,255,.14) 84%, transparent 96%); }
+#expert-chat-panel, #expert-admin-card, .drawer-panel, div[class*="max-w-sm"], div[class*="max-w-lg"], div[class*="max-w-md"] {
+background-color: rgba(255,255,255,.88) !important;
+background-image: linear-gradient(140deg, rgba(255,255,255,.94), rgba(255,255,255,.78) 55%, rgba(209,250,229,.72)) !important;
+}
+.text-slate-400 { color:#475569 !important; }
+.text-slate-500 { color:#334155 !important; }
+.text-slate-600 { color:#1e293b !important; }
+.text-slate-700 { color:#0f172a !important; }
+.text-emerald-600 { color:#065f46 !important; }
+.text-emerald-700 { color:#064e3b !important; }
+.text-amber-600, .text-amber-700 { color:#92400e !important; }
+.text-red-600 { color:#b91c1c !important; }
+.text-blue-600 { color:#1e40af !important; }
+.text-purple-600 { color:#6b21a8 !important; }
+.bg-emerald-50, .bg-blue-50, .bg-amber-50, .bg-purple-50, .bg-red-50 { background-color: rgba(255,255,255,.78) !important; }
+button.bg-white, a.bg-white, .cat-btn.bg-white, .cond-btn.bg-white, .expert-admin-tab:not([aria-selected="true"]) {
+background-color: rgba(255,255,255,.78) !important;
+background-image: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.58)) !important;
+color:#0f172a !important;
+}
+.bg-emerald-600, .bg-emerald-700, #expert-chat-button { background-color:#047857 !important; background-image:linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,0) 48%, rgba(0,0,0,.10)) !important; color:#fff !important; }
+.bg-emerald-500 { background-color:#059669 !important; }
+#productGrid .bg-emerald-500 { background-color:#047857 !important; color:#fff !important; }
+#productGrid .bg-amber-500 { background-color:#b45309 !important; color:#fff !important; }
+#productGrid .bg-red-600 { background-color:#b91c1c !important; color:#fff !important; }
+#productGrid .bg-slate-700 { background-color:#1e293b !important; color:#fff !important; }
+#productGrid .bg-slate-300 { background-color:#64748b !important; color:#fff !important; }
+.bg-slate-900, .cond-btn.bg-slate-900 { background-color:rgba(15,23,42,.95) !important; }
+input, select, textarea {
+background-color: rgba(255,255,255,.84) !important;
+background-image: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.68)) !important;
+border-color: rgba(71,85,105,.55) !important;
+color:#0f172a !important;
+}
+input::placeholder, textarea::placeholder { color:#475569 !important; opacity:1 !important; }
+section#repair { background-color:rgba(15,23,42,.78) !important; }
+section#repair .text-slate-300 { color:#f1f5f9 !important; }
+section#repair .text-slate-400 { color:#e2e8f0 !important; }
+section#repair .lg\:col-span-7 .text-slate-500 { color:#cbd5e1 !important; }
+section#repair .text-emerald-400 { color:#6ee7b7 !important; }
+section#repair .issue-btn { background-color:rgba(15,23,42,.88) !important; color:#f8fafc !important; border-color:rgba(203,213,225,.65) !important; }
+section#repair select, section#repair input { color:#0f172a !important; }
+section#repair #estModelOther { background-color:#0f172a !important; color:#fff !important; }
+section#repair #estModelOther::placeholder { color:#cbd5e1 !important; }
+section#repair .lg\:col-span-5 { background-color:rgba(255,255,255,.88) !important; }
+section#repair .lg\:col-span-5 .text-slate-500 { color:#334155 !important; }
+footer#contact { background-color:rgba(2,6,23,.82) !important; }
+footer#contact .text-slate-300 { color:#f1f5f9 !important; }
+footer#contact .text-slate-400 { color:#e2e8f0 !important; }
+footer#contact .text-slate-500 { color:#cbd5e1 !important; }
+footer#contact .text-emerald-400 { color:#6ee7b7 !important; }
+body > div.bg-slate-900 { background-color:rgba(2,6,23,.88) !important; color:#fff !important; }
+body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
+.expert-hero .bg-slate-900 .text-emerald-400 { color:#6ee7b7 !important; }
+#expert-chat-messages .text-slate-400 { color:#475569 !important; }
+#expert-admin-card .text-slate-400 { color:#475569 !important; }
+.policy-panel, .policy-panel p, .policy-panel li { color:#1e293b !important; }
 </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
