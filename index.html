@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="expert-site-version" content="2026-12-26-mobile-bigpic-v6" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="expert-site-version" content="2026-12-26-no-double-tap-zoom-v7" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -40,10 +40,8 @@
       }
     };
   </script>
-  <style>html, body {
-touch-action: manipulation;
-}
-button, a, input, select, textarea, label {
+  <style>/* No double-tap zoom anywhere; pinch zoom stays allowed */
+*, html, body {
 touch-action: manipulation;
 }
 body {
@@ -3166,6 +3164,21 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
     function initExpertChat() {
       updateExpertChatView();
     }
+    // ---------- No double-tap zoom (pinch zoom stays) ----------
+    (function () {
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function (e) {
+        const now = Date.now();
+        const t = e.target;
+        const interactive = t && t.closest && t.closest('button, a, input, select, textarea, label, [onclick]');
+        if (!interactive && now - lastTouchEnd <= 300 && e.cancelable) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener('dblclick', function (e) {
+        const t = e.target;
+        if (!(t && t.closest && t.closest('input, textarea, select'))) e.preventDefault();
+      }, { passive: false });
+    })();
     // ---------- Initialize ----------
     syncBrandOptions();
     syncModelOptions();
