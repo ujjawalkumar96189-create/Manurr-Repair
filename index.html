@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="expert-site-version" content="2026-12-26-no-store-headline-v8" />
+  <meta name="expert-site-version" content="2026-12-26-compact-page-v9" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -345,6 +345,60 @@ section#store .cat-btn { padding: .42rem .7rem !important; font-size: .76rem !im
 #productGrid article > div:last-child > div:nth-child(4) span:last-child { font-size: 9.5px !important; }
 #productGrid article > div:last-child > div:last-child { margin-top: 0 !important; padding-top: .2rem !important; gap: .35rem !important; }
 #productGrid article button { padding: .36rem .15rem !important; font-size: 10.5px !important; border-radius: .6rem !important; white-space: nowrap; }
+}
+
+@media (max-width: 639px) {
+/* Compact whole page: hero, trust points, sections (warranty text kept) */
+body > div.bg-slate-900 { padding-top:.32rem !important; padding-bottom:.32rem !important; font-size:10.5px !important; line-height:1.3 !important; }
+header .h-16 { height:3.3rem !important; }
+.expert-hero > div.max-w-7xl { padding:.85rem .75rem .9rem !important; }
+.expert-hero .lg\:grid-cols-12 { gap:.7rem !important; }
+.expert-hero .lg\:col-span-7 > * + * { margin-top:.55rem !important; }
+.expert-hero .lg\:col-span-7 > div:first-child { padding:.3rem .6rem !important; font-size:.66rem !important; }
+.expert-hero h1 { font-size:1.55rem !important; line-height:1.12 !important; }
+.expert-hero p.text-base { font-size:.8rem !important; line-height:1.42 !important; }
+.expert-hero .lg\:col-span-7 > div:last-child { flex-direction:row !important; gap:.5rem !important; padding-top:.1rem !important; }
+.expert-hero .lg\:col-span-7 > div:last-child a { flex:1 1 0 !important; width:auto !important; padding:.58rem .35rem !important; font-size:.8rem !important; gap:.35rem !important; }
+.expert-hero .lg\:col-span-7 > div:last-child a svg { width:16px !important; height:16px !important; }
+.expert-hero .lg\:col-span-5 > div { padding:.7rem !important; border-radius:1.1rem !important; }
+.expert-hero .lg\:col-span-5 > div > * + * { margin-top:.55rem !important; }
+.expert-hero .lg\:col-span-5 .grid { gap:.5rem !important; }
+.expert-hero .lg\:col-span-5 .grid > div { padding:.6rem !important; border-radius:.9rem !important; }
+.expert-hero .lg\:col-span-5 .grid > div > div:first-child { width:1.7rem !important; height:1.7rem !important; margin-bottom:.35rem !important; }
+.expert-hero .lg\:col-span-5 .grid p.text-2xl { font-size:1.02rem !important; line-height:1.15 !important; }
+.expert-hero .lg\:col-span-5 .grid p.text-xs { font-size:.66rem !important; }
+.expert-hero .lg\:col-span-5 > div > div:last-child { padding:.6rem .65rem !important; gap:.6rem !important; border-radius:.9rem !important; }
+.expert-hero .lg\:col-span-5 > div > div:last-child p.text-sm { font-size:.78rem !important; line-height:1.3 !important; }
+.expert-hero .max-w-7xl > div:last-child { margin-top:.6rem !important; gap:.5rem !important; }
+.expert-hero .max-w-7xl > div:last-child > div { padding:.55rem !important; gap:.45rem !important; border-radius:.9rem !important; }
+.expert-hero .max-w-7xl > div:last-child > div > div:first-child { width:1.9rem !important; height:1.9rem !important; }
+.expert-hero .max-w-7xl > div:last-child p:first-child { font-size:.7rem !important; line-height:1.25 !important; }
+.expert-hero .max-w-7xl > div:last-child p:last-child { font-size:.62rem !important; line-height:1.25 !important; }
+section#store { padding-top:.7rem !important; padding-bottom:1.4rem !important; }
+section#store > div { margin-bottom:.45rem !important; gap:.45rem !important; }
+section#repair, section#how-it-works, section#policies { padding-top:1.6rem !important; padding-bottom:1.6rem !important; }
+section#repair > div, section#how-it-works, section#policies > div, footer#contact > div { padding-left:.75rem !important; padding-right:.75rem !important; }
+section#repair .text-center, section#how-it-works .text-center { margin-bottom:1rem !important; }
+section#repair h2, section#how-it-works h2 { font-size:1.45rem !important; line-height:1.2 !important; }
+section#policies h2 { font-size:1.35rem !important; margin-bottom:.8rem !important; }
+section#repair .grid.lg\:grid-cols-12 { gap:.8rem !important; }
+section#repair .lg\:col-span-7, section#repair .lg\:col-span-5 { padding:.9rem !important; border-radius:1.1rem !important; }
+section#repair .lg\:col-span-7 > * + * { margin-top:.8rem !important; }
+section#repair label { margin-bottom:.3rem !important; }
+section#repair select, section#repair input { padding:.55rem .7rem !important; font-size:.85rem !important; }
+section#repair .issue-btn { padding:.5rem .55rem !important; font-size:.72rem !important; }
+#estPriceOutput { font-size:1.35rem !important; }
+#repairBookingForm { margin-top:.8rem !important; }
+#repairBookingForm > * + * { margin-top:.65rem !important; }
+section#how-it-works .grid { gap:.6rem !important; margin-bottom:.8rem !important; }
+section#how-it-works .grid > div { padding:.85rem !important; border-radius:1.1rem !important; }
+section#how-it-works h3 { font-size:1rem !important; }
+section#how-it-works .grid p { font-size:.8rem !important; margin-top:.35rem !important; line-height:1.45 !important; }
+section#policies .flex.flex-col { gap:.5rem !important; }
+section#policies .policy-toggle { padding:.7rem .85rem !important; }
+section#policies .policy-panel p { padding:0 .85rem .85rem !important; }
+footer#contact > div { padding-top:1.6rem !important; padding-bottom:1.6rem !important; }
+footer#contact .grid { gap:1.1rem !important; }
 }
 </style>
 </head>
