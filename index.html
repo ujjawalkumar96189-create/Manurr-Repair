@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="expert-site-version" content="2026-12-26-iphones-11-17-v1" />
+  <meta name="expert-site-version" content="2026-12-26-glossy-scroll6-v1" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -100,6 +100,67 @@
     #expert-chat-messages { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     #expert-chat-messages * { overflow-wrap: anywhere; }
     .policy-toggle[aria-expanded="true"] .policy-chevron { transform: rotate(180deg); }
+
+    /* Glossy finish (whole page) + compact hero — 2026-12-26 */
+    body {
+      background:
+        radial-gradient(900px 420px at 85% -80px, rgba(16,185,129,.16), rgba(16,185,129,0) 60%),
+        radial-gradient(800px 400px at -10% 240px, rgba(59,130,246,.12), rgba(59,130,246,0) 60%),
+        linear-gradient(180deg, #ffffff 0%, #f3f7f5 42%, #eef4f1 100%);
+      background-attachment: fixed;
+    }
+    .glass-nav {
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(240,253,244,.82));
+      box-shadow: 0 10px 30px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.95);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    }
+    button, a[class*="rounded"], .cat-btn, .cond-btn, .expert-admin-tab {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.06) 48%, rgba(0,0,0,.05));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(0,0,0,.08), 0 6px 16px rgba(15,23,42,.10);
+    }
+    button:active, a[class*="rounded"]:active { box-shadow: inset 0 2px 6px rgba(0,0,0,.14); }
+    button:disabled { background-image: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0)); }
+    input, select, textarea {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.95), rgba(241,245,249,.75));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 2px 5px rgba(15,23,42,.05);
+    }
+    input:focus, select:focus, textarea:focus {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 3px rgba(16,185,129,.22), 0 8px 20px rgba(16,185,129,.12);
+    }
+    article, .rounded-3xl, .rounded-2xl {
+      box-shadow: 0 14px 34px rgba(15,23,42,.09), inset 0 1px 0 rgba(255,255,255,.75);
+    }
+    #productGrid article { position: relative; }
+    #productGrid article > div:first-child { position: relative; overflow: hidden; }
+    #productGrid article > div:first-child::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 34%, rgba(255,255,255,0) 55%);
+    }
+    #productGrid article:hover { box-shadow: 0 22px 44px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.8); }
+    section#repair, footer#contact {
+      background-image:
+        radial-gradient(700px 320px at 90% -60px, rgba(16,185,129,.22), rgba(16,185,129,0) 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 42%);
+    }
+    #expert-chat-button {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.05) 50%, rgba(0,0,0,.08));
+      box-shadow: 0 16px 34px rgba(5,150,105,.38), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    #expert-chat-panel, #expert-admin-card {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.98), rgba(240,253,244,.92));
+      box-shadow: 0 28px 60px rgba(15,23,42,.24), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .expert-admin-tab[aria-selected="true"], .cat-btn.bg-emerald-600, .cond-btn.bg-slate-900 {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px rgba(5,150,105,.28);
+    }
+    /* Compact hero only */
+    .expert-hero > div { padding-top: 1.6rem !important; padding-bottom: 1.6rem !important; }
+    @media (min-width: 640px) { .expert-hero > div { padding-top: 2rem !important; padding-bottom: 2rem !important; } }
+    @media (min-width: 1024px) { .expert-hero > div { padding-top: 2.4rem !important; padding-bottom: 2.4rem !important; } }
+    .expert-hero h1 { font-size: clamp(1.8rem, 5.2vw, 2.9rem) !important; line-height: 1.08 !important; }
+    .expert-hero p.text-base { font-size: .92rem !important; line-height: 1.55 !important; }
+    @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -204,13 +265,13 @@
 
   <main>
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200">
+    <section class="expert-hero relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200">
       <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               Renewed Devices & Doorstep Repair by MANURR INDIA PVT. LTD.
@@ -226,13 +287,13 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <a href="#store" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+              <a href="#store" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 Shop Renewed Devices
               </a>
-              <a href="#repair" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold border border-slate-300 shadow-sm transition-all hover:-translate-y-0.5">
+              <a href="#repair" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold border border-slate-300 shadow-sm transition-all hover:-translate-y-0.5">
                 <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
@@ -243,7 +304,7 @@
 
           <!-- Hero Showcase Card -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-7 space-y-5 relative">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-4 sm:p-5 space-y-4 relative">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Instant Highlight</span>
                 <span class="text-xs font-medium text-slate-500">expert.manurrindia.com</span>
@@ -286,7 +347,7 @@
         </div>
 
         <!-- Trust Badges Row -->
-        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -371,6 +432,8 @@
       <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         <!-- Populated by JavaScript -->
       </div>
+
+      <div id="productScrollSentinel" aria-hidden="true" class="h-2"></div>
 
       <!-- Empty State -->
       <div id="emptyStoreState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mt-4">
@@ -1480,6 +1543,9 @@
     let selectedCategory = 'All';
     let selectedCondition = 'All';
     let searchQuery = '';
+    const PRODUCT_BATCH_SIZE = 6;
+    let visibleProductCount = PRODUCT_BATCH_SIZE;
+    let currentFilteredProducts = [];
     function loadCart() {
       try {
         const saved = JSON.parse(localStorage.getItem('manurr_cart') || '[]');
@@ -1512,9 +1578,10 @@
     }
 
     // ---------- Store Rendering ----------
-    function renderProducts() {
+    function renderProducts(resetVisible = true) {
       const grid = document.getElementById('productGrid');
       const empty = document.getElementById('emptyStoreState');
+      if (resetVisible) visibleProductCount = PRODUCT_BATCH_SIZE;
 
       const filtered = PRODUCTS.filter(p => {
         const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
@@ -1524,6 +1591,7 @@
         return matchCat && matchCond && matchSearch;
       });
 
+      currentFilteredProducts = filtered;
       if (!filtered.length) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
@@ -1531,7 +1599,7 @@
       }
 
       empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = filtered.slice(0, visibleProductCount).map(p => {
         const discount = p.price > 0 && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         const condColor = p.condition === 'Superb' ? 'bg-emerald-500 text-white' : (p.condition === 'Renewed' ? 'bg-slate-700 text-white' : 'bg-amber-500 text-white');
         return `
@@ -1560,6 +1628,26 @@
         `;
       }).join('');
     }
+
+    // Infinite scroll: show 6 first, reveal next 6 as the sentinel nears view.
+    (function initProductInfiniteScroll() {
+      const sentinel = document.getElementById('productScrollSentinel');
+      if (!sentinel) return;
+      const revealMore = () => {
+        if (visibleProductCount >= currentFilteredProducts.length) return;
+        visibleProductCount = Math.min(visibleProductCount + PRODUCT_BATCH_SIZE, currentFilteredProducts.length);
+        renderProducts(false);
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) revealMore();
+        }, { rootMargin: '250px 0px' }).observe(sentinel);
+      } else {
+        window.addEventListener('scroll', () => {
+          if (sentinel.getBoundingClientRect().top < window.innerHeight + 250) revealMore();
+        }, { passive: true });
+      }
+    })();
 
     // Category & Condition buttons
     document.querySelectorAll('.cat-btn').forEach(btn => {
