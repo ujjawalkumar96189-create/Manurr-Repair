@@ -3132,7 +3132,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
       '<style>body{font-family:Arial,sans-serif;color:#111;margin:40px}h1{margin:0;font-size:26px;letter-spacing:1px}.sub{color:#555;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccc;padding:9px;font-size:14px;text-align:left}th{background:#111;color:#fff}.total{text-align:right;font-size:18px;font-weight:bold;margin-top:16px}.box{margin-top:22px;font-size:14px;line-height:1.6}.foot{margin-top:36px;color:#666;font-size:12px}@media print{button{display:none}}</style></head><body>'+
       (/EXPERT/.test(brand) ? '<div style="display:flex;align-items:center;gap:14px"><img src="https://mannurr-store.manurressentials.workers.dev/assets/manur-essentials-logo-v2.webp" alt="MANURR EXPERT" style="height:48px"><h1 style="margin:0">MANURR EXPERT</h1></div>' : '<img src="https://mannurr-store.manurressentials.workers.dev/assets/manur-essentials-logo-v2.webp" alt="MANURR ESSENTIALS" style="height:64px">')+'<div class="sub">Manurr India Private Limited<br>Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br>GSTIN: '+invoiceEsc(localStorage.getItem('mannurr_gstin')||'—')+'<br>Email: help@manurrindia.com • Phone: +91 8051575103</div>'+
       '<h2 style="margin-top:28px">'+(isRepair?'Repair Estimate / Invoice':'Tax Invoice')+'</h2>'+
-      '<div class="box"><b>Order ID:</b> '+invoiceEsc(window.formatOrderNo(o))+'<br><b>Date:</b> '+invoiceEsc(date)+'<br><b>Payment:</b> '+invoiceEsc(o.method||'')+' • '+invoiceEsc(o.status||'')+'<br><b>Transaction Ref:</b> '+invoiceEsc(o.txn_ref || (/payu/i.test(o.method||'') ? o.id : 'COD'))+'</div>'+
+      '<div class="box"><b>Order ID:</b> '+invoiceEsc(window.formatOrderNo(o))+'<br><b>Date:</b> '+invoiceEsc(date)+'<br><b>Payment:</b> '+invoiceEsc(o.method||'')+' • '+invoiceEsc(o.status||'')+'<br><b>Transaction Ref:</b> '+invoiceEsc(o.txn_ref || (/payu/i.test(o.method||'') ? o.id : 'COD'))+'<br><b>Tracking ID:</b> '+invoiceEsc(o.tracking_id || '—')+'</div>'+
       '<div class="box"><b>Billed To:</b><br>'+invoiceEsc(c.name)+'<br>'+invoiceEsc([c.address,c.city,c.state,c.pincode].filter(Boolean).join(', '))+'<br>'+invoiceEsc(c.phone||'')+(c.email?' • '+invoiceEsc(c.email):'')+'</div>'+
       '<table><tr><th>#</th><th>Item</th><th>Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th></tr>'+rows+'</table>'+
       (Number(o.total)>0 ? (function(){var t=Number(o.total),taxable=t/1.18,gst=t-taxable,inter=!/jharkhand/i.test((o.customer||{}).state||'Jharkhand');var lines='<div style="text-align:right;font-size:14px;margin-top:14px;line-height:1.7">Taxable Amount: ₹'+taxable.toFixed(2)+'<br>'+(inter?'IGST (18%): ₹'+gst.toFixed(2):'CGST (9%): ₹'+(gst/2).toFixed(2)+'<br>SGST (9%): ₹'+(gst-gst/2).toFixed(2))+'</div>';return lines+'<div class="total">Total: ₹'+t.toLocaleString('en-IN')+'</div>';})() : '')+
@@ -3144,6 +3144,21 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
       w.document.write(html); w.document.close();
     };
 
+    window.saveExpertTrackingId = async function(orderId){
+      const el = document.getElementById('tracking-' + orderId);
+      const tracking_id = el ? el.value.trim() : '';
+      try {
+        const res = await fetch(STORE_API + '/admin/orders/' + encodeURIComponent(orderId) + '/tracking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + expertAdminSession.token },
+          body: JSON.stringify({ tracking_id }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not save tracking ID');
+        if (window._invoiceOrders[orderId]) window._invoiceOrders[orderId].tracking_id = tracking_id;
+        showToast('Tracking ID saved');
+      } catch (err) { showToast(err.message || 'Could not save tracking ID'); }
+    };
     async function loadExpertOrders() {
       const box = document.getElementById('expert-admin-orders');
       if (!box || !expertAdminSession?.token) return;
@@ -3223,6 +3238,8 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
             '<div class="text-xs text-slate-500">' + escapeAdminHtml(order.method) + (when ? ' • ' + escapeAdminHtml(when) : '') + '</div>' +
             '<div class="space-y-1 pt-1">' + customerRows + '</div>' +
             '<div class="space-y-1 border-t border-slate-100 pt-2">' + bodyRows + '</div>' +
+            '<div class="flex gap-2 mt-1"><input id="tracking-' + escapeAdminHtml(order.id) + '" type="text" value="' + escapeAdminHtml(order.tracking_id || '') + '" placeholder="Tracking ID" class="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />' +
+            '<button type="button" onclick="saveExpertTrackingId(\'' + escapeAdminHtml(order.id) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Save Tracking</button></div>' +
             '<button type="button" onclick="generateInvoice(\'' + escapeAdminHtml(order.id) + '\', \'MANURR EXPERT\')" class="mt-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">🧾 Generate Invoice</button>' +
           '</div>';
         }).join('');
