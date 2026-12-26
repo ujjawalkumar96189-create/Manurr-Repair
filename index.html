@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="expert-site-version" content="2026-12-27-bottom-repair-only-in-repair-section-v16" />
+  <meta name="expert-site-version" content="2026-12-27-home-products-repair-partition-v17" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <style>/* Compact bottom Home | Repair navigation (expert site only) */
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
@@ -17,6 +17,16 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
 .expert-bottom-nav.repair-section-visible a:last-child{display:flex}
 .expert-bottom-nav svg{width:21px;height:21px;flex:0 0 auto}
 .expert-bottom-nav img{width:34px;height:38px;object-fit:contain;flex:0 0 auto}
+/* Home = products only, Repair = alag partition (bottom Repair tap par) */
+body:not(.expert-repair-view) #repair,body:not(.expert-repair-view) #how-it-works{display:none!important}
+body.expert-repair-view #store{display:none!important}
+#store{padding-top:.8rem!important}
+#repair{padding-top:1.2rem!important;padding-bottom:2rem!important}
+.expert-bottom-nav a:last-child{display:flex!important}
+body:not(.expert-repair-view) .expert-bottom-nav a:first-child{background:#047857!important;color:#fff!important}
+body:not(.expert-repair-view) .expert-bottom-nav a:first-child svg{stroke:#fff}
+body.expert-repair-view .expert-bottom-nav a:last-child{background:#ecfdf5!important;border-color:#047857!important;box-shadow:0 4px 14px rgba(4,120,87,.28)!important}
+
 </style>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -640,129 +650,6 @@ section#repair #bookRepairSummary, section#repair #bookingConfirmation { backgro
     <div id="payuReturnInner" class="rounded-2xl border p-4 text-sm font-semibold"></div>
   </div>
   <main>
-    <section class="expert-hero relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200">
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Renewed Devices & Doorstep Repair by MANURR INDIA PVT. LTD.
-            </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-              Renewed Devices.<br />
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Expert Repairs.</span>
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Save up to 57% on multi-point quality-checked smartphones, laptops, and tablets—or get your gadget repaired at your doorstep in serviceable areas, with quality parts confirmed before repair and warranty up to 12 months on renewed devices.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <a href="#store" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                Shop Renewed Devices
-              </a>
-              <a href="#repair" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold border border-slate-300 shadow-sm transition-all hover:-translate-y-0.5">
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-                Book a Repair
-              </a>
-            </div>
-          </div>
-          
-          <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-4 sm:p-5 space-y-4 relative">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Instant Highlight</span>
-                <span class="text-xs font-medium text-slate-500">expert.manurrindia.com</span>
-              </div>
-              <div class="grid grid-cols-2 gap-3.5">
-                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-col justify-between">
-                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                      <line x1="12" y1="18" x2="12.01" y2="18" />
-                    </svg>
-                  </div>
-                  <p class="text-2xl font-extrabold text-slate-900">Multi-Point</p>
-                  <p class="text-xs text-slate-500 mt-0.5">Quality Checks</p>
-                </div>
-                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex flex-col justify-between">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </div>
-                  <p class="text-2xl font-extrabold text-slate-900">Up to 12 Mo</p>
-                  <p class="text-xs text-slate-500 mt-0.5">Warranty, as listed per device</p>
-                </div>
-              </div>
-              <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between gap-4">
-                <div>
-                  <p class="text-xs text-emerald-400 font-semibold uppercase tracking-wide">Need urgent repair?</p>
-                  <p class="text-sm font-bold mt-0.5">Same-day repair for select issues, subject to parts & slot</p>
-                </div>
-                <a href="tel:+918051575103" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors">
-                  Call Us
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Multi-Point Check</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">Quality checks before dispatch</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Warranty Up to 12 Months</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">As listed on each device</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Doorstep Pickup</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">In serviceable areas, booked online</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="2" y="5" width="20" height="14" rx="2" />
-                <line x1="2" y1="10" x2="22" y2="10" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-900">Secure Payments by PayU</p>
-              <p class="text-[11px] sm:text-xs text-slate-500">UPI, Cards, Net Banking, Wallets, COD</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
     <section id="store" class="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-3">
         
@@ -1425,18 +1312,31 @@ section#repair #bookRepairSummary, section#repair #bookingConfirmation { backgro
     <a href="#repair" aria-label="Book Repair"><img src="data:image/webp;base64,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" alt="MANURR EXPERT REPAIR logo" width="132" height="147" decoding="async" /><span>Repair</span></a>
   </nav>
   <script>
-    // Bottom Repair option dikhe sirf jab Book Repair / repair section screen par ho; Home hamesha rahega.
+    // Partition: Home par sirf products, Repair alag section me bottom Repair tap par khulta hai.
     (function () {
-      var nav = document.querySelector('.expert-bottom-nav');
-      var repairSection = document.getElementById('repair');
-      if (!nav || !repairSection) return;
-      if (!('IntersectionObserver' in window)) { nav.classList.add('repair-section-visible'); return; }
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          nav.classList.toggle('repair-section-visible', entry.isIntersecting);
+      function setExpertView(view, scrollTop) {
+        var repair = view === 'repair';
+        document.body.classList.toggle('expert-repair-view', repair);
+        document.querySelectorAll('.expert-bottom-nav a').forEach(function (a) {
+          var active = repair ? a.getAttribute('href') === '#repair' : a.getAttribute('href') === '#top';
+          if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         });
-      }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.02 });
-      observer.observe(repairSection);
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      window.setExpertView = setExpertView;
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!link) return;
+        var hash = link.getAttribute('href');
+        if (hash === '#repair') { e.preventDefault(); setExpertView('repair', true); history.replaceState(null, '', '#repair'); }
+        else if (hash === '#store' || hash === '#top' || hash === '#') { e.preventDefault(); setExpertView('home', true); history.replaceState(null, '', '#top'); }
+        else if (hash === '#how-it-works') { e.preventDefault(); setExpertView('repair', false); history.replaceState(null, '', '#how-it-works'); document.getElementById('how-it-works').scrollIntoView(); }
+      });
+      ['navSearchInput', 'mobileSearchInput'].forEach(function (id) {
+        var input = document.getElementById(id);
+        if (input) input.addEventListener('input', function () { if (document.body.classList.contains('expert-repair-view')) setExpertView('home', true); });
+      });
+      setExpertView(location.hash === '#repair' || location.hash === '#how-it-works' ? 'repair' : 'home', false);
     })();
   </script>
   <button id="expert-chat-button" type="button" onclick="toggleExpertChat()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-2xl" aria-label="Chat with us">💬 Chat</button>
