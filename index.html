@@ -812,6 +812,10 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
                   </select>
                 </div>
               </div>
+              <div>
+                <label for="bookAddress" class="block text-xs font-semibold text-slate-700 mb-1">Full Address *</label>
+                <textarea id="bookAddress" name="address" autocomplete="street-address" rows="2" required placeholder="House/Flat No., Street, Landmark" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
               <button id="repairSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all disabled:opacity-60">
                 Send Pickup Request
               </button>
@@ -1230,6 +1234,11 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
           <div class="px-4 sm:px-6 pt-4">
             <h4 class="text-base font-extrabold text-slate-900">Orders / Requests</h4>
             <p class="text-xs text-slate-500 mt-1">Expert COD, PayU, repair and quote requests only. Scroll down for full customer details.</p>
+            <div class="flex gap-2 mt-3">
+              <input id="expert-admin-gstin" type="text" maxlength="15" placeholder="GSTIN for invoice" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm uppercase" />
+              <button type="button" onclick="localStorage.setItem('mannurr_gstin',document.getElementById('expert-admin-gstin').value.trim().toUpperCase());showToast('GSTIN saved for invoice')" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Save GSTIN</button>
+            </div>
+            <script>document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('expert-admin-gstin');if(el)el.value=localStorage.getItem('mannurr_gstin')||'';});</script>
           </div>
           <div id="expert-admin-orders" class="p-4 sm:p-6 space-y-3 text-sm"></div>
         </section>
@@ -2100,7 +2109,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
         if (!res.ok || !data.order) {
           throw new Error(data.error || 'Order could not be placed. Your cart is saved — please try again.');
         }
-        document.getElementById('confirmedOrderId').textContent = data.order.id;
+        document.getElementById('confirmedOrderId').textContent = window.formatOrderNo(data.order);
         checkoutForm.classList.add('hidden');
         orderConfirmedView.classList.remove('hidden');
         cart = [];
@@ -2260,13 +2269,14 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
       const name = document.getElementById('bookName').value.trim();
       const phone = document.getElementById('bookPhone').value.trim();
       const city = document.getElementById('bookCity').value.trim();
+      const address = document.getElementById('bookAddress').value.trim();
       const slot = document.getElementById('bookSlot').value;
       const device = document.getElementById('estDeviceType').value;
       const brand = document.getElementById('estBrand').value;
       const model = requireRepairModel();
       if (!model) return;
       const estimate = document.getElementById('estPriceOutput').textContent;
-      if (!name || !city) { showToast('Please fill your name and city / pincode'); return; }
+      if (!name || !city || !address) { showToast('Please fill your name, full address and city / pincode'); return; }
       if (!/^[6-9][0-9]{9}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
       const pickupBtn = document.getElementById('repairSubmitBtn');
       const quoteBtn = document.getElementById('quoteEstimateBtn');
@@ -2277,7 +2287,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
         const res = await fetch(STORE_API + '/orders-expert', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ type,
-            customer: { name, phone, city },
+            customer: { name, phone, city, address },
             repair: { device, brand, model, issue: selectedIssue, estimate, slot } })
         });
         const data = await res.json().catch(() => ({}));
@@ -2286,7 +2296,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
         }
         saveAddressFromBooking(name, phone, city);
         document.getElementById('bookingConfirmText').textContent =
-          `Thank you, ${name}! Your ${type === 'quote' ? 'quote' : 'pickup'} request ${data.order.id} for ${brand} ${model} (${selectedIssue}) in ${city}, ${slot} is saved. Our team will call you on ${phone} to confirm.`;
+          `Thank you, ${name}! Your ${type === 'quote' ? 'quote' : 'pickup'} request ${window.formatOrderNo(data.order)} for ${brand} ${model} (${selectedIssue}) in ${city}, ${slot} is saved. Our team will call you on ${phone} to confirm.`;
         document.getElementById('bookingConfirmation').classList.remove('hidden');
         showToast('Request received');
         document.getElementById('repairBookingForm').reset();
@@ -2644,6 +2654,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
       setFieldValue('bookName', a.name);
       setFieldValue('bookPhone', a.phone);
       setFieldValue('bookCity', [a.city, a.pincode].filter(Boolean).join(' / '));
+      setFieldValue('bookAddress', [a.address_line1, a.address_line2].filter(Boolean).join(', '));
     }
     function saveAddressFromCheckout(details) {
       // Best effort only — never blocks PayU / COD checkout.
@@ -3091,6 +3102,20 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
     }
 
     // ---------- Invoice generation ----------
+
+    window.formatOrderNo = function(o){
+      if(!o) return '';
+      const id = String(o.id || o);
+      if(/^MANURR-\d{2}\/\d{2}\/\d{4}-\d+$/.test(id)) return id;
+      let m = id.match(/^MANURR(\d{2})(\d{2})(\d{4})(\d+)$/);
+      if(m) return 'MANURR-'+m[1]+'/'+m[2]+'/'+m[3]+'-'+m[4];
+      m = id.match(/^(\d{2})\/(\d{2})\/(\d{4})-(.+)$/);
+      if(m) return 'MANURR-'+m[1]+'/'+m[2]+'/'+m[3]+'-'+m[4];
+      const d = o.created_at ? new Date(o.created_at) : new Date();
+      const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(d);
+      const g=t=>parts.find(p=>p.type===t).value;
+      return 'MANURR-'+g('day')+'/'+g('month')+'/'+g('year')+'-'+id.replace(/^MNR-?/,'');
+    };
     window._invoiceOrders = {};
     function invoiceEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     window.generateInvoice = function(orderId, brand){
@@ -3105,13 +3130,13 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
       const date = o.created_at ? new Date(o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '';
       const html = '<!doctype html><html><head><meta charset="utf-8"><title>Invoice '+invoiceEsc(o.id)+'</title>'+
       '<style>body{font-family:Arial,sans-serif;color:#111;margin:40px}h1{margin:0;font-size:26px;letter-spacing:1px}.sub{color:#555;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccc;padding:9px;font-size:14px;text-align:left}th{background:#111;color:#fff}.total{text-align:right;font-size:18px;font-weight:bold;margin-top:16px}.box{margin-top:22px;font-size:14px;line-height:1.6}.foot{margin-top:36px;color:#666;font-size:12px}@media print{button{display:none}}</style></head><body>'+
-      '<h1>'+invoiceEsc(brand)+'</h1><div class="sub">Manurr India Private Limited<br>Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br>Email: help@manurrindia.com • Phone: +91 8051575103</div>'+
+      (/EXPERT/.test(brand) ? '<div style="display:flex;align-items:center;gap:14px"><img src="https://mannurr-store.manurressentials.workers.dev/assets/manur-essentials-logo-v2.webp" alt="MANURR EXPERT" style="height:48px"><h1 style="margin:0">MANURR EXPERT</h1></div>' : '<img src="https://mannurr-store.manurressentials.workers.dev/assets/manur-essentials-logo-v2.webp" alt="MANURR ESSENTIALS" style="height:64px">')+'<div class="sub">Manurr India Private Limited<br>Shop No. 113A, Radhika Residential, Tetuliya, Ankduara, Baliapur, Dhanbad, Jharkhand 828201<br>GSTIN: '+invoiceEsc(localStorage.getItem('mannurr_gstin')||'—')+'<br>Email: help@manurrindia.com • Phone: +91 8051575103</div>'+
       '<h2 style="margin-top:28px">'+(isRepair?'Repair Estimate / Invoice':'Tax Invoice')+'</h2>'+
-      '<div class="box"><b>Invoice No:</b> '+invoiceEsc(o.id)+'<br><b>Date:</b> '+invoiceEsc(date)+'<br><b>Payment:</b> '+invoiceEsc(o.method||'')+' • '+invoiceEsc(o.status||'')+'</div>'+
+      '<div class="box"><b>Order ID:</b> '+invoiceEsc(window.formatOrderNo(o))+'<br><b>Date:</b> '+invoiceEsc(date)+'<br><b>Payment:</b> '+invoiceEsc(o.method||'')+' • '+invoiceEsc(o.status||'')+'<br><b>Transaction Ref:</b> '+invoiceEsc(o.txn_ref || (/payu/i.test(o.method||'') ? o.id : 'COD'))+'</div>'+
       '<div class="box"><b>Billed To:</b><br>'+invoiceEsc(c.name)+'<br>'+invoiceEsc([c.address,c.city,c.state,c.pincode].filter(Boolean).join(', '))+'<br>'+invoiceEsc(c.phone||'')+(c.email?' • '+invoiceEsc(c.email):'')+'</div>'+
       '<table><tr><th>#</th><th>Item</th><th>Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th></tr>'+rows+'</table>'+
-      (Number(o.total)>0 ? '<div class="total">Total: ₹'+Number(o.total).toLocaleString('en-IN')+'</div>' : '')+
-      '<div class="foot">This is a computer-generated invoice and does not require a signature. For support: help@manurrindia.com • +91 8051575103</div>'+
+      (Number(o.total)>0 ? (function(){var t=Number(o.total),taxable=t/1.18,gst=t-taxable,inter=!/jharkhand/i.test((o.customer||{}).state||'Jharkhand');var lines='<div style="text-align:right;font-size:14px;margin-top:14px;line-height:1.7">Taxable Amount: ₹'+taxable.toFixed(2)+'<br>'+(inter?'IGST (18%): ₹'+gst.toFixed(2):'CGST (9%): ₹'+(gst/2).toFixed(2)+'<br>SGST (9%): ₹'+(gst-gst/2).toFixed(2))+'</div>';return lines+'<div class="total">Total: ₹'+t.toLocaleString('en-IN')+'</div>';})() : '')+
+      '<div class="foot">Prices are inclusive of GST. This is a computer-generated invoice and does not require a signature. For support: help@manurrindia.com • +91 8051575103</div>'+
       '<p><button onclick="window.print()" style="padding:10px 22px;font-size:15px;cursor:pointer">Print / Save PDF</button></p>'+
       '<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
       const w = window.open('', '_blank');
@@ -3192,7 +3217,7 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
           }
           return '<div class="border border-slate-200 rounded-2xl p-4 space-y-2">' +
             '<div class="flex items-center justify-between gap-3">' +
-              '<span class="font-bold text-slate-900">' + escapeAdminHtml(order.id) + '</span>' +
+              '<span class="font-bold text-slate-900">' + escapeAdminHtml(window.formatOrderNo(order)) + '</span>' +
               '<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5">' + escapeAdminHtml(order.status) + '</span>' +
             '</div>' +
             '<div class="text-xs text-slate-500">' + escapeAdminHtml(order.method) + (when ? ' • ' + escapeAdminHtml(when) : '') + '</div>' +
