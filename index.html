@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="expert-site-version" content="2026-12-27-transparent-lighting-v11" />
+  <meta name="expert-site-version" content="2026-12-27-revert-original-color-v12" />
   <title>MANURR EXPERT | Renewed Devices & Expert Gadget Repairs</title>
   <meta name="description" content="Shop quality-checked renewed smartphones, laptops and tablets, and book doorstep gadget repairs with MANURR EXPERT by MANURR INDIA PVT. LTD. Pay online via PayU or Cash on Delivery; repair booking with no advance payment." />
   <link rel="canonical" href="https://expert.manurrindia.com/" />
@@ -466,82 +466,6 @@ body > div.bg-slate-900 .text-slate-300 { color:#f1f5f9 !important; }
 #expert-chat-messages .text-slate-400 { color:#475569 !important; }
 #expert-admin-card .text-slate-400 { color:#475569 !important; }
 .policy-panel, .policy-panel p, .policy-panel li { color:#1e293b !important; }
-/* Lighting fix v11: glass stays TRANSPARENT (invisible glass) — glare fixed at the background, not by making glass solid */
-body {
-background:
-radial-gradient(720px 520px at 8% 6%, rgba(110,180,160,.34), rgba(110,180,160,0) 62%),
-radial-gradient(760px 560px at 94% 12%, rgba(130,160,200,.34), rgba(130,160,200,0) 62%),
-radial-gradient(680px 520px at 82% 58%, rgba(190,160,205,.26), rgba(190,160,205,0) 64%),
-radial-gradient(700px 540px at 6% 82%, rgba(205,185,140,.24), rgba(205,185,140,0) 64%),
-radial-gradient(620px 480px at 48% 42%, rgba(120,185,175,.24), rgba(120,185,175,0) 66%),
-linear-gradient(155deg, #e3ece8 0%, #e4eaf2 36%, #ece7f0 68%, #efe9dc 100%) !important;
-background-attachment: fixed !important;
-color:#0b1220 !important;
-}
-body::before {
-background:
-radial-gradient(420px 320px at 22% 28%, rgba(90,160,140,.16), transparent 65%),
-radial-gradient(460px 340px at 78% 36%, rgba(110,145,190,.15), transparent 65%),
-radial-gradient(400px 300px at 62% 84%, rgba(170,140,190,.12), transparent 65%),
-radial-gradient(380px 280px at 14% 92%, rgba(190,150,110,.11), transparent 65%) !important;
-}
-/* Transparent glass: low white opacity, blur only, saturation removed so colours don't intensify through it */
-.bg-white, .bg-slate-50, .bg-slate-100, article, .rounded-3xl, .rounded-2xl, section.py-14 {
-background-color: rgba(255,255,255,.42) !important;
-background-image: linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.22) 48%, rgba(255,255,255,.40) 100%) !important;
-backdrop-filter: blur(16px) saturate(1.05) !important;
--webkit-backdrop-filter: blur(16px) saturate(1.05) !important;
-}
-.glass-nav, .expert-hero {
-background-color: rgba(255,255,255,.30) !important;
-background-image: linear-gradient(135deg, rgba(255,255,255,.45), rgba(255,255,255,.16) 55%, rgba(255,255,255,.36)) !important;
-backdrop-filter: blur(16px) saturate(1.05) !important;
--webkit-backdrop-filter: blur(16px) saturate(1.05) !important;
-}
-#productGrid article { background-color: rgba(255,255,255,.46) !important; }
-#productGrid article > div:first-child { background: rgba(255,255,255,.24) !important; backdrop-filter: blur(10px) saturate(1.05) !important; -webkit-backdrop-filter: blur(10px) saturate(1.05) !important; }
-#expert-chat-panel, #expert-admin-card, .drawer-panel, div[class*="max-w-sm"], div[class*="max-w-lg"], div[class*="max-w-md"] {
-background-color: rgba(255,255,255,.68) !important;
-background-image: linear-gradient(140deg, rgba(255,255,255,.78), rgba(255,255,255,.52) 55%, rgba(220,238,230,.55)) !important;
-backdrop-filter: blur(22px) saturate(1.05) !important;
--webkit-backdrop-filter: blur(22px) saturate(1.05) !important;
-}
-button, a[class*="rounded"], .cat-btn, .cond-btn, .expert-admin-tab {
-backdrop-filter: blur(12px) saturate(1.05) !important;
--webkit-backdrop-filter: blur(12px) saturate(1.05) !important;
-}
-button.bg-white, a.bg-white, .cat-btn.bg-white, .cond-btn.bg-white, .expert-admin-tab:not([aria-selected="true"]) {
-background-color: rgba(255,255,255,.52) !important;
-background-image: linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.34)) !important;
-color:#0b1220 !important;
-}
-input, select, textarea {
-background-color: rgba(255,255,255,.60) !important;
-background-image: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.44)) !important;
-backdrop-filter: blur(12px) saturate(1.05) !important;
--webkit-backdrop-filter: blur(12px) saturate(1.05) !important;
-border-color: rgba(51,65,85,.60) !important;
-color:#0b1220 !important;
-}
-input::placeholder, textarea::placeholder { color:#334155 !important; opacity:1 !important; }
-/* High-contrast text over transparent glass + subtle light halo so text reads over any blob */
-body, .text-slate-900, .text-slate-800 { color:#0b1220 !important; }
-.text-slate-700 { color:#111c2e !important; }
-.text-slate-600 { color:#1a2942 !important; }
-.text-slate-500 { color:#26364f !important; }
-.text-slate-400 { color:#35465f !important; }
-.text-emerald-600 { color:#04503a !important; }
-.text-emerald-700 { color:#033d2c !important; }
-.expert-hero h1, .expert-hero p, section#store h2, #productGrid article h3,
-#productGrid article p, #productGrid article span, .policy-panel p {
-text-shadow: 0 1px 10px rgba(255,255,255,.65), 0 0 2px rgba(255,255,255,.8);
-}
-section#repair, footer#contact { backdrop-filter: blur(18px) saturate(1.05) !important; -webkit-backdrop-filter: blur(18px) saturate(1.05) !important; }
-section#repair h2, section#repair p, footer#contact p, footer#contact a, footer#contact li {
-text-shadow: 0 1px 10px rgba(0,0,0,.45);
-}
-section#repair .lg\:col-span-5 { background-color: rgba(255,255,255,.66) !important; }
-.bg-emerald-50, .bg-blue-50, .bg-amber-50, .bg-purple-50, .bg-red-50 { background-color: rgba(255,255,255,.55) !important; }
 </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
